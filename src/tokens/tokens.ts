@@ -12,7 +12,7 @@
  * primary), and `info` is blue, distinct from success.
  */
 
-import data from './tokens.json';
+import data from './tokens.json' with { type: 'json' };
 
 /** Every semantic color role. Light and dark declare the same key set. */
 export type ColorRole = keyof typeof data.color.light;
