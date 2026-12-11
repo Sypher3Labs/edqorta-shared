@@ -1,0 +1,35 @@
+{
+  "name": "@edqorta/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared API contract types and Q Material design tokens for edQorta web, mobile and admin.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./api": {
+      "types": "./dist/api/schema.d.ts",
+      "default": "./dist/api/schema.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/tokens.d.ts",
+      "default": "./dist/tokens/tokens.js"
+    },
+    "./tokens.json": "./dist/tokens/tokens.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "node scripts/check-drift.mjs",
+    "sync:schema": "node scripts/sync-schema.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
