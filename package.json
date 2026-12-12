@@ -26,6 +26,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "prepare": "npm run build",
     "check": "node scripts/check-drift.mjs",
     "sync:schema": "node scripts/sync-schema.mjs"
   },
