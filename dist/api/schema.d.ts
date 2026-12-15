@@ -123,6 +123,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/verify-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_verifyEmailOtp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/resend-email-otp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_resendEmailOtp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/logout": {
         parameters: {
             query?: never;
@@ -149,6 +181,86 @@ export interface paths {
         get: operations["AuthController_session"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AuthController_deleteAccount"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuthController_sessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/sessions/{sessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AuthController_revokeSession"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/sessions/revoke-others": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_revokeOtherSessions"];
         delete?: never;
         options?: never;
         head?: never;
@@ -203,23 +315,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/auth/onboarding/role": {
+    "/api/auth/thirdweb/config": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Public thirdweb client settings (client id + routes). Never the secret.
+         *     Clients call this to decide whether to offer one-click social sign-in.
+         */
+        get: operations["AuthController_thirdwebConfig"];
         put?: never;
-        post: operations["AuthController_setOnboardingRole"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/auth/onboarding/complete": {
+    "/api/auth/thirdweb/exchange": {
         parameters: {
             query?: never;
             header?: never;
@@ -228,7 +344,23 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AuthController_completeOnboarding"];
+        post: operations["AuthController_thirdwebExchange"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/thirdweb/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthController_thirdwebLink"];
         delete?: never;
         options?: never;
         head?: never;
@@ -267,7 +399,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/auth/become-agent": {
+    "/api/auth/roles/{role}": {
         parameters: {
             query?: never;
             header?: never;
@@ -276,7 +408,23 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AuthController_becomeAgent"];
+        post?: never;
+        delete: operations["AuthController_removeRole"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/upgrade-eligibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuthController_getUpgradeEligibility"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -411,6 +559,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/referrals/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReferralsController_getMyReferralCode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/referrals/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReferralsController_getOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/referrals/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReferralsController_getStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/referrals/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReferralsController_getPayouts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/referrals/attribute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ReferralsController_attributeReferral"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trust-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TrustEventsController_recordEvent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/me": {
         parameters: {
             query?: never;
@@ -425,6 +669,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["UsersController_updateMe"];
+        trace?: never;
+    };
+    "/api/users/{id}/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["UsersController_getUserListings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/users/search": {
@@ -443,14 +703,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/users/{userId}": {
+    "/api/users/{id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["UsersController_getUser"];
+        get: operations["UsersController_getPublicUser"];
         put?: never;
         post?: never;
         delete?: never;
@@ -459,7 +719,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/users/{userId}/followers": {
+    "/api/users/{id}/followers": {
         parameters: {
             query?: never;
             header?: never;
@@ -475,7 +735,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/users/{userId}/following": {
+    "/api/users/{id}/following": {
         parameters: {
             query?: never;
             header?: never;
@@ -483,22 +743,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["UsersController_getFollowing"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/{userId}/listings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["UsersController_getUserListings"];
         put?: never;
         post?: never;
         delete?: never;
@@ -515,6 +759,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["UsersController_getPublicInvite"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/by-username/{username}/attest-eligibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["UsersController_getAttestEligibility"];
         put?: never;
         post?: never;
         delete?: never;
@@ -559,22 +819,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/trust-events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TrustEventsController_recordEvent"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/attestation-rewards": {
         parameters: {
             query?: never;
@@ -607,22 +851,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/attestation-rewards/badge-eligibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AttestationRewardsController_getBadgeEligibility"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/attestation-rewards/{id}/claim": {
         parameters: {
             query?: never;
@@ -633,22 +861,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AttestationRewardsController_claimReward"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/attestation-rewards/apply": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AttestationRewardsController_applyBonus"];
         delete?: never;
         options?: never;
         head?: never;
@@ -671,14 +883,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/attestation-rewards/admin/held": {
+    "/api/wallet": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AttestationRewardsController_listHeldRewards"];
+        get: operations["WalletController_getOverview"];
         put?: never;
         post?: never;
         delete?: never;
@@ -687,7 +899,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/attestation-rewards/admin/{id}/review": {
+    "/api/wallet/topup": {
         parameters: {
             query?: never;
             header?: never;
@@ -696,7 +908,119 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AttestationRewardsController_reviewHeldReward"];
+        post: operations["WalletController_topup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/wallet/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/wallet/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_withdraw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/wallet/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_listTransactions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/wallet/transactions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_getTransaction"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/wallet/payout-account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_getPayoutAccount"];
+        put: operations["WalletController_savePayoutAccount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invoices/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["InvoicesController_listMine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invoices/{invoiceRef}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["InvoicesController_getInvoice"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -714,6 +1038,38 @@ export interface paths {
         put?: never;
         post: operations["UploadController_uploadFile"];
         delete: operations["UploadController_deleteFile"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/upload/jobs/{uploadId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["UploadController_jobStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/upload/signed-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["UploadController_signedUrl"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -759,6 +1115,70 @@ export interface paths {
             cookie?: never;
         };
         get: operations["LocationController_reverse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/location/states": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LocationController_states"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/location/lgas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LocationController_lgas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/location/postcode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LocationController_postcode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/location/postcode/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LocationController_postcodeReverse"];
         put?: never;
         post?: never;
         delete?: never;
@@ -831,20 +1251,36 @@ export interface paths {
         patch: operations["ListingsController_updateListing"];
         trace?: never;
     };
-    "/api/listings/{propertyId}/settlement": {
+    "/api/saved-searches": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["ListingsController_getSettlementEstimate"];
+        get: operations["SavedSearchesController_list"];
         put?: never;
-        post?: never;
+        post: operations["SavedSearchesController_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/saved-searches/{savedSearchId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["SavedSearchesController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["SavedSearchesController_update"];
         trace?: never;
     };
     "/api/feed": {
@@ -863,14 +1299,131 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/feed/trust-milestone": {
+    "/api/feed/mode": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["FeedController_getTrustMilestone"];
+        get: operations["FeedController_getFeedMode"];
+        put?: never;
+        post: operations["FeedController_setFeedMode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/saved/posts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FeedController_getSavedPosts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/posts/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The caller's own posts, newest first. Body is the same serialized post
+         *     array the feed returns; paging metadata travels in X-List-Truncated and
+         *     X-Next-Cursor.
+         */
+        get: operations["FeedController_listMyPosts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/feed/signals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FeedController_listFeedSignals"];
+        put?: never;
+        post: operations["FeedController_addFeedSignal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/feed/topic-mutes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FeedController_listTopicMutes"];
+        put?: never;
+        post: operations["FeedController_addTopicMute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/feed/topic-mutes/{targetType}/{value}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["FeedController_removeTopicMute"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/feed/signals/{kind}/{targetType}/{targetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["FeedController_removeFeedSignal"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/feed/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FeedController_getJobsFeed"];
         put?: never;
         post?: never;
         delete?: never;
@@ -943,6 +1496,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/posts/{postId}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SocialController_sharePost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/posts/{postId}/repost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SocialController_repostPost"];
+        delete: operations["SocialController_undoRepost"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/posts/{postId}/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SocialController_savePost"];
+        delete: operations["SocialController_unsavePost"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/posts/{postId}/comments": {
         parameters: {
             query?: never;
@@ -953,6 +1554,54 @@ export interface paths {
         get: operations["SocialController_getComments"];
         put?: never;
         post: operations["SocialController_addComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/comments/{commentId}/like": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SocialController_toggleCommentLike"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/comments/{commentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["SocialController_deleteComment"];
+        options?: never;
+        head?: never;
+        patch: operations["SocialController_updateComment"];
+        trace?: never;
+    };
+    "/api/comments/{commentId}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SocialController_reportComment"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1055,6 +1704,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/stories/{storyId}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SocialController_reportStory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stories/{storyId}/viewers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SocialController_getStoryViewers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/highlights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SocialController_getListingHighlights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/properties/{propertyId}/save": {
         parameters: {
             query?: never;
@@ -1119,6 +1816,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/conversations/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ConversationsController_listMessageRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/conversations/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ConversationsController_listBlockedUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/conversations/blocks/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ConversationsController_blockUser"];
+        delete: operations["ConversationsController_unblockUser"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/conversations/start": {
         parameters: {
             query?: never;
@@ -1151,16 +1896,16 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/conversations/deal-room": {
+    "/api/conversations/mine/inspections": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        get: operations["ConversationsController_getMyInspections"];
         put?: never;
-        post: operations["ConversationsController_startDealRoom"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1178,6 +1923,54 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["ConversationsController_deleteConversation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/conversations/{conversationId}/request/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ConversationsController_acceptMessageRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/conversations/{conversationId}/request/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ConversationsController_declineMessageRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/conversations/{conversationId}/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ConversationsController_getTimeline"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1207,6 +2000,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["ConversationsController_getRealtimeMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/conversations/{conversationId}/messages/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ConversationsController_searchMessages"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1423,6 +2232,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/conversations/{conversationId}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ConversationsController_reportConversation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/escrow/create": {
         parameters: {
             query?: never;
@@ -1433,6 +2258,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["EscrowController_createEscrow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/create-property": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EscrowController_createPropertyEscrow"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1455,86 +2296,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/wallet": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["WalletController_getOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/wallet/topup": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["WalletController_topup"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/wallet/send": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["WalletController_send"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/wallet/withdraw": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["WalletController_withdraw"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/wallet/transactions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["WalletController_listTransactions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/payments/crypto/wallet": {
         parameters: {
             query?: never;
@@ -1542,7 +2303,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Provision (or fetch) the caller's custodial wallet + deposit addresses. */
+        /** Treasury deposit addresses + supported chains. */
         get: operations["CryptoController_getWallet"];
         put?: never;
         post?: never;
@@ -1578,8 +2339,29 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Create a top-up deposit intent (returns the address + USDC needed). */
+        /** Create a top-up deposit intent (returns the address + exact USDC). */
         post: operations["CryptoController_createDepositIntent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/crypto/escrow/{transactionId}/intent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a USDC funding intent for a protected payment (escrow/invoice
+         *     checkout). The poller settles it against the escrow, never as a wallet
+         *     top-up, so one payment produces one settlement.
+         */
+        post: operations["CryptoController_createEscrowFundingIntent"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1595,7 +2377,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Elect/update a USDC payout wallet (Phase B payout in USDC). */
+        /** Elect/update a USDC payout wallet. */
         post: operations["CryptoController_upsertRecipient"];
         delete?: never;
         options?: never;
@@ -1603,7 +2385,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/payments/webhooks/circle": {
+    "/api/payments/crypto/withdraw": {
         parameters: {
             query?: never;
             header?: never;
@@ -1612,7 +2394,12 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["CryptoController_handleCircleWebhook"];
+        /**
+         * Withdraw NGN to an external USDC address. The NGN ledger is debited at the
+         *     locked quote; the treasury Server Wallet sends the USDC. Held rows are
+         *     reviewed by an admin before settlement.
+         */
+        post: operations["CryptoController_withdrawUsdc"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1687,6 +2474,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payments/treasury/withdrawals/{id}/settle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Settle a held USDC withdrawal after admin review. Idempotent: the row CAS
+         *     and the treasury operation key converge on one on-chain send.
+         */
+        post: operations["TreasuryController_settleUsdcWithdrawal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/webhooks/offramp": {
         parameters: {
             query?: never;
@@ -1735,14 +2542,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/invoices/mine": {
+    "/api/escrow/{transactionId}/tour": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["InvoicesController_listMine"];
+        get: operations["TourController_getTourState"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1751,32 +2558,190 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/invoices/{invoiceRef}": {
+    "/api/escrow/{transactionId}/tour-presence": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["InvoicesController_getInvoice"];
+        get?: never;
         put?: never;
-        post?: never;
+        /** Agent proves on-site presence (GPS + live photo). */
+        post: operations["TourController_submitPresence"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/invoices/admin/{invoiceRef}": {
+    "/api/escrow/{transactionId}/tour-confirm": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["InvoicesController_getInvoiceAdmin"];
+        get?: never;
         put?: never;
-        post?: never;
+        /** Buyer one-tap tour confirm. */
+        post: operations["TourController_confirmTour"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/tour-start-buyer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Buyer taps Start (records buyer-side start for the evidence pack). */
+        post: operations["TourController_buyerStartTour"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/tour-join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Either side taps Join (voluntary corroboration of attendance). */
+        post: operations["TourController_recordJoin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/tour-reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Either side proposes a new time with a reason (needs the other tap). */
+        post: operations["TourController_proposeReschedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/tour-reschedule/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The other side accepts or declines the proposed time. */
+        post: operations["TourController_respondReschedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/dispute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Either party opens a dispute (freezes the money, starts 24h settle clock). */
+        post: operations["TourController_openDispute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/dispute/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Either party attaches evidence to the open dispute. */
+        post: operations["TourController_addEvidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/dispute/escalate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Either party escalates to the edQorta desk after the 24h settle window. */
+        post: operations["TourController_escalateDispute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/escrow/{transactionId}/handover-confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Either party confirms key/document handover after release. */
+        post: operations["TourController_confirmHandover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/calls/{conversationId}/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * WebRTC bootstrap for a 1:1 call: creates or joins the one active session
+         *     for the conversation and returns ICE servers plus the caller's role.
+         */
+        post: operations["CallsController_createCallToken"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1879,6 +2844,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/bookings/host/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reservation inbox: every open request and what it waits on. */
+        get: operations["BookingsController_listHostRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BookingsController_approveRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BookingsController_declineRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bookings/{bookingId}/status": {
         parameters: {
             query?: never;
@@ -1895,6 +2909,22 @@ export interface paths {
         patch: operations["BookingsController_updateBookingStatus"];
         trace?: never;
     };
+    "/api/bookings/{bookingId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BookingsController_cancelBookingAsGuest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bookings/host/overview": {
         parameters: {
             query?: never;
@@ -1903,22 +2933,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["BookingsController_hostOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/bookings/{bookingId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["BookingsController_getBooking"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1959,6 +2973,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/shortlets/{listingId}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BookingsController_shortletAvailability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/shortlets/{listingId}": {
         parameters: {
             query?: never;
@@ -1973,6 +3003,346 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["BookingsController_updateShortlet"];
+        trace?: never;
+    };
+    "/api/guests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GuestProfilesController_list"];
+        put?: never;
+        post: operations["GuestProfilesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guests/{guestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GuestProfilesController_get"];
+        put?: never;
+        post?: never;
+        /** NDPA erasure: redacts PII, keeps the financial record. */
+        delete: operations["GuestProfilesController_erase"];
+        options?: never;
+        head?: never;
+        patch: operations["GuestProfilesController_update"];
+        trace?: never;
+    };
+    "/api/guests/{guestId}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** NDPA subject access export, as a downloadable JSON attachment. */
+        get: operations["GuestProfilesController_export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/pass-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Offline verifiers cache this key; it is public by design. */
+        get: operations["StaysController_passKey"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/passes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_listPasses"];
+        put?: never;
+        post: operations["StaysController_mintPasses"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/passes/{passId}/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_bindDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/passes/{passId}/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_rotate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/passes/{passId}/companions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_inviteCompanion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/passes/{passId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/check-in/pass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_checkIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/check-out/pass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_checkOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/check-in/override": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_override"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/offline-checkins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_syncOffline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_board"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/arrivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_arrivalsList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/in-house": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_inHouse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/departures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_departures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stays/exceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_exceptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/stay-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Immutable timeline with chain hashes; no secrets, no raw PII. */
+        get: operations["StaysController_timeline"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/payout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaysController_payoutStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/payout/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaysController_releasePayout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/services": {
@@ -2087,6 +3457,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/verification/my-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VerificationController_getMyJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/verification/request": {
         parameters: {
             query?: never;
@@ -2119,6 +3505,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/verification/{verificationId}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VerificationController_release"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verification/{verificationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VerificationController_getTask"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verification/{verificationId}/visit/propose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VerificationController_proposeVisit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verification/{verificationId}/visit/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VerificationController_confirmVisit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verification/{verificationId}/visit/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VerificationController_declineVisit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verification/{verificationId}/visit/arrived": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VerificationController_markArrived"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verification/{verificationId}/visit/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VerificationController_confirmAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/verification/{verificationId}/evidence": {
         parameters: {
             query?: never;
@@ -2129,22 +3627,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["VerificationController_submitEvidence"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/verification/my-jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["VerificationController_getMyJobs"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2263,7 +3745,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/payments/webhooks/flutterwave": {
+    "/api/payments/webhooks/{rail}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2272,14 +3754,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["PaymentsController_handleFlutterwaveWebhook"];
+        post: operations["PaymentsController_handleGenericWebhook"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/payments/webhooks/monnify": {
+    "/api/payments/webhooks/paystack": {
         parameters: {
             query?: never;
             header?: never;
@@ -2288,7 +3770,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["PaymentsController_handleMonnifyWebhook"];
+        post: operations["PaymentsController_handlePaystackWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2343,38 +3825,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/reviews/{userId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReviewsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/properties/{propertyId}/reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["PropertyReviewsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/affiliations/invites": {
         parameters: {
             query?: never;
@@ -2418,6 +3868,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/affiliations/invites/{inviteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["AffiliationsController_cancelInvite"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2519,182 +3985,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/withdrawals": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminController_getWithdrawals"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/withdrawals/{withdrawalId}/review": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminController_reviewWithdrawal"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/alerts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminController_getAlerts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/upgrade-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminController_getUpgradeRequests"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/upgrade-requests/{requestId}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminController_approveUpgradeRequest"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/upgrade-requests/{requestId}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminController_rejectUpgradeRequest"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users/{userId}/trust-score": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminController_increaseTrustScore"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/analytics/events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminController_getAnalyticsEvents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/feedback": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminController_getFeedback"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/feedback/counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminController_getFeedbackCounts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/feedback/{feedbackId}/read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminController_markFeedbackRead"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/cron/cleanup-blobs": {
         parameters: {
             query?: never;
@@ -2743,6 +4033,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cron/complete-past-stays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CronController_completePastStays"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cron/expire-listings": {
         parameters: {
             query?: never;
@@ -2753,6 +4059,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["CronController_expireListings"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cron/decay-trust-scores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CronController_decayTrustScores"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cron/flush-engagement-notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CronController_flushEngagementNotifications"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2783,86 +4121,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["ReadModelsController_getUserProfile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/me/agent/layout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getAgentLayout"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/me/agent/dashboard": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getAgentDashboard"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/me/agent/calendar": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getAgentCalendar"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/me/agent/crm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getAgentCrm"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/me/earn": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getEarn"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2903,38 +4161,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/stories/{storyId}/viewer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getStoryViewer"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/reels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getReels"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/listings/{propertyId}/registry": {
         parameters: {
             query?: never;
@@ -2959,22 +4185,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["ReadModelsController_getListingsSitemap"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/services/meta/sitemap": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReadModelsController_getServicesSitemap"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3045,6 +4255,56 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["InventoryController_updateUnit"];
+        trace?: never;
+    };
+    "/api/business/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status is readable before verification so onboarding can resume. */
+        get: operations["BusinessController_getStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One call for the business home (status, listings, rooms, money). */
+        get: operations["BusinessController_getHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BusinessController_getIdentity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["BusinessController_updateIdentity"];
         trace?: never;
     };
     "/api/trust/{userId}/score": {
@@ -3177,6 +4437,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/kyc/attestation/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["KycController_getAttestationConfig"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/kyc/attestation/confirm": {
         parameters: {
             query?: never;
@@ -3257,14 +4533,14 @@ export interface paths {
         patch: operations["RoomsController_update"];
         trace?: never;
     };
-    "/api/referrals/me": {
+    "/api/bookings/{bookingId}/folio": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["ReferralsController_getMyReferralCode"];
+        get: operations["RecordsController_getFolio"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3273,23 +4549,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/referrals/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReferralsController_getOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/referrals/attribute": {
+    "/api/bookings/{bookingId}/folio/sync": {
         parameters: {
             query?: never;
             header?: never;
@@ -3298,8 +4558,538 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ReferralsController_attributeReferral"];
+        post: operations["RecordsController_syncFolio"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/folio/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_postEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/folio/entries/{entryId}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_reverseEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/folio/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_closeFolio"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/folio/deposit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_postDeposit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/folio/no-show-fee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_chargeNoShowFee"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookings/{bookingId}/folio/deposit/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_releaseDeposit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/day-close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_closeDay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/day-close/{date}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_reopenDay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/day-close/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_getDay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/day-closes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_listDays"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/cashier-shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_listShifts"];
+        put?: never;
+        post: operations["RecordsController_openShift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/cashier-shifts/{shiftId}/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_addMovement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/cashier-shifts/{shiftId}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_closeShift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/cashier-shifts/{shiftId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_getShift"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/reports/{report}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_report"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/reports/{report}/exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mint the signed, short-lived link for a stored CSV export. */
+        post: operations["RecordsController_createExport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/records/exports/{exportId}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Redeem a signed export link. The token is the credential, never logged. */
+        get: operations["RecordsController_downloadExport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/rooms/{roomId}/state-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_roomStateHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/room-discrepancies/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_scanDiscrepancies"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/room-discrepancies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_listDiscrepancies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/room-discrepancies/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_resolveDiscrepancy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/reconciliation/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RecordsController_runReconciliation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/reconciliation/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecordsController_latestReconciliation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TeamController_listMembers"];
+        put?: never;
+        post: operations["TeamController_invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/team/{memberId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["TeamController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["TeamController_updateRole"];
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/handover-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TeamController_listHandoverNotes"];
+        put?: never;
+        post: operations["TeamController_addHandoverNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/handover-notes/{noteId}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TeamController_acknowledgeHandover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/blocked-dates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BlockedDatesController_list"];
+        put?: never;
+        post: operations["BlockedDatesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/blocked-dates/{blockedDateId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["BlockedDatesController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/rate-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RateCalendarController_list"];
+        put: operations["RateCalendarController_upsert"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/rate-calendar/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RateCalendarController_quote"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/rate-calendar/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["RateCalendarController_bulk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/rate-calendar/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["RateCalendarController_clear"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3321,6 +5111,867 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * `POST /api/reset` with an ADMIN session and the `x-cron-secret` header.
+         *     Wipes every collection and clears Redis state. Development and test only:
+         *     a bare GET (CSRF-exempt, any logged-in user) could wipe an environment
+         *     from a link click.
+         */
+        post: operations["ResetController_resetDatabase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/disputes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listDisputes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/disputes/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_resolveDispute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_getPayments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payments/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_getPaymentsSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/{id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_dismissReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/{id}/remove-post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_removeReportedPost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/{id}/warn-user": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_warnReportedUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/upgrade-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listUpgradeRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/upgrade-requests/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_approveUpgradeRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/upgrade-requests/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_rejectUpgradeRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kyc/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listKycRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kyc/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_getKycRequest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kyc/requests/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_approveKycRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kyc/requests/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_rejectKycRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/withdrawals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listWithdrawals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/withdrawals/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_reviewWithdrawal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/rewards/held": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listHeldRewards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/rewards/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_reviewReward"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listAlerts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/wallet/integrity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_walletIntegrity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/wallet/integrity/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_runWalletIntegrity"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{userId}/trust-score": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_adjustTrustScore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{userId}/penalty": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_applyPenalty"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_getAdminUser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/businesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listBusinesses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/businesses/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One business account: identity, status, eligibility, listings, team, money. */
+        get: operations["AdminController_getBusiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/analytics/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listAnalyticsEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/analytics/funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Activation funnel: distinct users per stage over a trailing window. */
+        get: operations["AdminController_getActivationFunnel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_listFeedback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/feedback/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminController_feedbackCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/feedback/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminController_markFeedbackRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SharedLivingController_listForPost"];
+        put?: never;
+        post: operations["SharedLivingController_createRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SharedLivingController_listMine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["SharedLivingController_updateRequest"];
+        trace?: never;
+    };
+    "/api/shared-living/posts/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["SharedLivingController_updatePostStatus"];
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/escrow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SharedLivingController_openEscrow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/months": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SharedLivingController_listMonths"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/viewing/propose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SharedLivingController_proposeViewing"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/viewing/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SharedLivingController_acceptViewing"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/viewing/viewed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SharedLivingController_markViewed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/confirm-move-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SharedLivingController_confirmMoveIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-living/requests/{id}/confirm-month": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SharedLivingController_confirmMonth"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/meetings/join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Resolve the join URL for a platform-issued tour room. Returns the public
+         *     room URL — whoever joins first signs in with Google to start it.
+         */
+        get: operations["MeetingsController_getJoinUrl"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/calendar/feeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ChannelSyncController_listFeeds"];
+        put?: never;
+        post: operations["ChannelSyncController_createFeed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/calendar/feeds/{feedId}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ChannelSyncController_syncFeed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/calendar/feeds/{feedId}/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ChannelSyncController_rotateToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/calendar/feeds/{feedId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["ChannelSyncController_removeFeed"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/calendar/feeds/{feedId}/ical": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public subscription URL. The token is the credential, never logged. */
+        get: operations["ChannelSyncController_download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PortfolioController_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business/portfolio/{propertyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PortfolioController_switch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3330,6 +5981,7 @@ export interface components {
             email: string;
             password: string;
             referrerId?: string;
+            sourcePostId?: string;
         };
         LoginDto: {
             /** Format: email */
@@ -3349,20 +6001,41 @@ export interface components {
             email: string;
             otp: string;
         };
+        VerifyEmailOtpDto: {
+            /** Format: email */
+            email: string;
+            otp: string;
+        };
+        ResendEmailOtpDto: {
+            /** Format: email */
+            email: string;
+        };
+        ChangePasswordDto: {
+            currentPassword: string;
+            newPassword: string;
+        };
+        DeleteAccountDto: {
+            /** @description Required for password accounts; OAuth-only accounts have no password. */
+            password?: string;
+        };
         OauthBridgeExchangeDto: {
             bridgeToken: string;
         };
-        OnboardingRoleDto: {
-            /** @enum {string} */
-            role: "BUYER" | "AGENT" | "AGENCY" | "SERVICE_PROVIDER";
-            agencyName?: string;
+        ThirdwebExchangeDto: {
+            thirdwebToken: string;
+            referrerId?: string;
+        };
+        ThirdwebLinkDto: {
+            thirdwebToken: string;
         };
         DocumentVerificationDto: {
             /** @enum {string} */
             docType: "NATIONAL_ID" | "PASSPORT" | "DRIVERS_LICENSE" | "CAC_CERTIFICATE" | "BUSINESS_REGISTRATION" | "GOVERNMENT_LICENSE";
             /** @enum {string} */
             engine: "primary" | "fallback";
-            fields: Record<string, never>;
+            fields: {
+                [key: string]: string;
+            };
             confidence: number;
             extractedAt: string;
             /**
@@ -3382,35 +6055,238 @@ export interface components {
         UpgradeRoleDto: {
             /** @enum {string} */
             role: "AGENT" | "AGENCY" | "SERVICE_PROVIDER";
+            /** @description Business name for the AGENCY (business) role. */
             agencyName?: string;
+            /** @description Business address for the AGENCY (business) role. */
+            businessAddress?: string;
+            /** @description Business category shown on the workspace (hotel, shortlet, agency...). */
+            businessCategory?: string;
+            /**
+             * Format: email
+             * @description Public contact email for the business.
+             */
+            businessEmail?: string;
+            businessWebsite?: string;
+            /** @description Person responsible for the business account. */
+            contactPerson?: string;
+            /** @description RC / registration number read from the business document. */
+            registrationNumber?: string;
             serviceCategory?: string;
+            /** @description Short provider description captured during service onboarding. */
+            serviceBio?: string;
+            serviceExperienceYears?: number;
             documentVerification?: components["schemas"]["DocumentVerificationDto"];
         };
-        BecomeAgentDto: {
+        UpdateNotificationPreferencesDto: {
+            emailNotificationEnabled?: boolean;
+            pushNotificationEnabled?: boolean;
+            /**
+             * @description Per-category opt-ins, e.g. { "SAVED_SEARCH": true, "SOCIAL": false }.
+             *     Unknown keys and non-boolean values are ignored by the service.
+             */
+            categories?: {
+                [key: string]: boolean;
+            };
+            /** @description Max non-transactional notifications per day. 0 mutes them. */
+            dailyCap?: number;
+            quietHours?: {
+                enabled?: boolean;
+                startHour?: number;
+                endHour?: number;
+            };
+            /**
+             * @description instant: push as it happens. daily: one push at 08:00 with everything
+             *     non-transactional that arrived since. Transactional events never digest.
+             * @enum {string}
+             */
+            digest?: "instant" | "daily";
+        };
+        AttributeReferralDto: {
+            code: string;
+            sourcePostId?: string;
+        };
+        RecordTrustEventDto: {
             /** @enum {string} */
-            role: "AGENT" | "AGENCY";
-            agencyName?: string;
+            kind: "id_verified" | "document_verified" | "phone_verified" | "bank_verified" | "address_verified" | "listing_reported";
+            subjectId: string;
+            actorId?: string;
+            referenceId?: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
         };
         UpdateProfileDto: {
             name?: string;
             username?: string;
             bio?: string;
             phone?: string;
+            countryCode?: string;
             location?: string;
             image?: string;
+            bankName?: string;
+            bankAccountName?: string;
+            bankAccountNumber?: string;
         };
-        UserDto: {
-            id: string;
-            name?: string | null;
-            username?: string | null;
-            image?: string | null;
-            bio?: string | null;
-            role: string;
-            isVerified: boolean;
-            location?: string | null;
-            agency?: string | null;
-            speciality?: string | null;
-            trustScore?: number;
+        SubmitAttestationDto: {
+            /** @enum {string} */
+            verdict: "KNOWS" | "DOES_NOT_KNOW";
+            relationship?: string;
+            note?: string;
+            /**
+             * @description Layered client device fingerprint hash (canvas/WebGL/audio/hardware/screen
+             *     entropy). Anti-fraud signal only — never trusted for auth. Optional so the
+             *     attestation still works when the client cannot compute one.
+             */
+            deviceFingerprint?: string;
+        };
+        WithdrawBonusDto: {
+            amount: number;
+        };
+        ReconcileWalletTopupDto: {
+            /** @example paystack */
+            rail: string;
+            reference: string;
+            amountNgn?: number;
+        };
+        SendWalletPaymentDto: {
+            recipient: string;
+            amountNgn: number;
+            note?: string;
+        };
+        RequestWalletWithdrawalDto: {
+            amountNgn: number;
+            bankName?: string;
+            bankCode?: string;
+            accountName?: string;
+            accountNumber?: string;
+            note?: string;
+            otp?: string;
+        };
+        UpsertPayoutAccountDto: {
+            bankName: string;
+            bankCode: string;
+            accountName: string;
+            accountNumber: string;
+        };
+        DeleteFileDto: {
+            /** Format: uri */
+            fileUrl: string;
+        };
+        DayUseBlockDto: {
+            hours: number;
+            rate: number;
+            label?: string;
+        };
+        DayUseConfigDto: {
+            enabled: boolean;
+            windowStart: string;
+            windowEnd: string;
+            blocks: components["schemas"]["DayUseBlockDto"][];
+            rates?: {
+                [key: string]: number;
+            };
+        };
+        ListingDetailsDto: {
+            /** @enum {string} */
+            propertyKind?: "SHORTLET" | "HOTEL" | "LAND" | "APARTMENT" | "HOUSE";
+            /** @enum {string} */
+            pricePeriod?: "MONTHLY" | "YEARLY" | "TOTAL" | "NIGHTLY";
+            /** @enum {string} */
+            paymentFrequency?: "MONTHLY" | "YEARLY";
+            measurementValue?: number;
+            /** @enum {string} */
+            measurementUnit?: "SQM" | "SQFT" | "PLOT" | "ACRE" | "HECTARE";
+            toilets?: number;
+            parkingSpaces?: number;
+            furnishing?: string;
+            condition?: string;
+            titleDocument?: string;
+            serviceCharge?: number;
+            agencyFee?: number;
+            legalFee?: number;
+            cautionFee?: number;
+            landUse?: string;
+            roadAccess?: string;
+            topography?: string;
+            commercialUse?: string;
+            starRating?: number;
+            /** @enum {string} */
+            hotelPropertyType?: "HOTEL" | "BOUTIQUE_HOTEL" | "GUEST_HOUSE" | "LODGE" | "BED_AND_BREAKFAST";
+            /** @enum {string} */
+            breakfast?: "INCLUDED" | "AVAILABLE_AT_FEE" | "NOT_OFFERED";
+            childrenAllowed?: boolean;
+            petsAllowed?: boolean;
+            smokingAllowed?: boolean;
+            partiesAllowed?: boolean;
+            checkInAge?: number;
+            languagesSpoken?: string;
+            /** @enum {string} */
+            shortletPropertyType?: "VILLA" | "GUEST_HOUSE" | "PRIVATE_ROOM" | "SHARED_ROOM" | "ENTIRE_APARTMENT";
+            minNights?: number;
+            maxNights?: number;
+            advanceNoticeHours?: number;
+            /** @enum {string} */
+            cancellationPolicy?: "FLEXIBLE" | "MODERATE" | "STRICT" | "NON_REFUNDABLE";
+            quietHours?: string;
+            checkoutInstructions?: string;
+            weeklyDiscountPct?: number;
+            monthlyDiscountPct?: number;
+            cleaningFee?: number;
+            securityDeposit?: number;
+            /** @enum {string} */
+            checkInMethod?: "HOST_GREETING" | "KEYBOX" | "SMART_LOCK" | "RECEPTION" | "SELF_CHECKIN";
+            dayUse?: components["schemas"]["DayUseConfigDto"];
+        };
+        StayRoomInput: {
+            roomType: string;
+            name?: string;
+            /** @default 1 */
+            quantity: Record<string, never>;
+            /** @default 2 */
+            capacity: Record<string, never>;
+            /** @default 1 */
+            beds: Record<string, never>;
+            nightlyRate: number;
+            amenities?: string[];
+        };
+        CreateListingDto: {
+            title: string;
+            description: string;
+            price: number;
+            /** @default NGN */
+            currency: Record<string, never>;
+            /** @enum {string} */
+            type: "SHORTLET" | "RESIDENTIAL" | "COMMERCIAL" | "LAND";
+            /** @enum {string} */
+            listingType: "SHORTLET" | "HOTEL" | "SALE" | "RENT";
+            address: string;
+            city: string;
+            state: string;
+            /** @default Nigeria */
+            country: Record<string, never>;
+            lga?: string;
+            zipCode?: string;
+            geoLat?: number;
+            geoLong?: number;
+            bedrooms?: number;
+            bathrooms?: number;
+            sqft?: number;
+            details?: components["schemas"]["ListingDetailsDto"];
+            /** @default [] */
+            amenities: string[];
+            imageUrls: string[];
+            /** @enum {string} */
+            shortletCategory?: "APARTMENT" | "HOTEL_ROOM" | "BOUTIQUE_HOTEL" | "VILLA" | "GUEST_HOUSE" | "APARTHOTEL";
+            shortletBusinessName?: string;
+            shortletMaxGuests?: number;
+            shortletCheckInTime?: string;
+            shortletCheckOutTime?: string;
+            shortletHouseRules?: string;
+            /** @default false */
+            shortletInstantBook: Record<string, never>;
+            rooms?: components["schemas"]["StayRoomInput"][];
+            affiliateBusinessId?: string;
+            imageHashes?: string[];
         };
         ListingImageDto: {
             id: string;
@@ -3424,13 +6300,27 @@ export interface components {
             image?: string | null;
             isVerified: boolean;
             role: string;
+            roles?: string[];
             agency?: string | null;
-            phone?: string | null;
             createdAt?: string;
         };
         ListingVerificationSummaryDto: {
             id: string;
             status: string;
+        };
+        ContentOriginAuthorDto: {
+            id: string;
+            name?: string | null;
+            username?: string | null;
+            image?: string | null;
+        };
+        ContentOriginDto: {
+            isOriginal: boolean;
+            originalPropertyId?: string;
+            originalCount?: number;
+            duplicateCount?: number;
+            originalTitle?: string | null;
+            originalAuthor?: components["schemas"]["ContentOriginAuthorDto"] | null;
         };
         ListingSummaryDto: {
             id: string;
@@ -3446,96 +6336,11 @@ export interface components {
             images: components["schemas"]["ListingImageDto"][];
             user: components["schemas"]["ListingUserDto"];
             verifications: components["schemas"]["ListingVerificationSummaryDto"][];
+            contentOrigin?: components["schemas"]["ContentOriginDto"] | null;
+            /** @description Platform-set promoted label. Null when not promoted. */
+            isPromoted?: boolean;
+            promotedLabel?: string | null;
         };
-        UserListingsResponseDto: {
-            listings: components["schemas"]["ListingSummaryDto"][];
-            total: number;
-            page: number;
-            totalPages: number;
-        };
-        SubmitAttestationDto: {
-            /** @enum {string} */
-            verdict: "KNOWS" | "DOES_NOT_KNOW";
-            relationship?: string;
-            note?: string;
-            /**
-             * @description Layered client device fingerprint hash (canvas/WebGL/audio/hardware/screen
-             *     entropy). Anti-fraud signal only — never trusted for auth. Optional so the
-             *     attestation still works when the client cannot compute one.
-             */
-            deviceFingerprint?: string;
-        };
-        RecordTrustEventDto: {
-            /** @enum {string} */
-            kind: "id_verified" | "document_verified" | "phone_verified" | "address_verified" | "attestation_received" | "review_positive" | "review_negative" | "property_verified" | "deal_closed" | "listing_reported" | "verification_abandoned" | "verification_deadline_missed";
-            subjectId: string;
-            actorId?: string;
-            referenceId?: string;
-            metadata?: Record<string, never>;
-        };
-        ApplyBonusDto: {
-            amount: number;
-        };
-        WithdrawBonusDto: {
-            amount: number;
-        };
-        DeleteFileDto: {
-            /** Format: uri */
-            fileUrl: string;
-        };
-        ListingDetailsDto: {
-            propertyKind?: Record<string, never>;
-            pricePeriod?: Record<string, never>;
-            paymentFrequency?: Record<string, never>;
-            measurementValue?: number;
-            measurementUnit?: Record<string, never>;
-            toilets?: number;
-            parkingSpaces?: number;
-            furnishing?: string;
-            condition?: string;
-            titleDocument?: string;
-            serviceCharge?: number;
-            agencyFee?: number;
-            legalFee?: number;
-            cautionFee?: number;
-            landUse?: string;
-            roadAccess?: string;
-            topography?: string;
-            commercialUse?: string;
-        };
-        CreateListingDto: {
-            title: string;
-            description: string;
-            price: number;
-            /** @default NGN */
-            currency: Record<string, never>;
-            type: Record<string, never>;
-            listingType: Record<string, never>;
-            address: string;
-            city: string;
-            state: string;
-            /** @default Nigeria */
-            country: Record<string, never>;
-            geoLat?: number;
-            geoLong?: number;
-            bedrooms?: number;
-            bathrooms?: number;
-            sqft?: number;
-            details?: components["schemas"]["ListingDetailsDto"];
-            /** @default [] */
-            amenities: string[];
-            imageUrls: string[];
-            shortletCategory?: Record<string, never>;
-            shortletBusinessName?: string;
-            shortletMaxGuests?: number;
-            shortletCheckInTime?: string;
-            shortletCheckOutTime?: string;
-            shortletHouseRules?: string;
-            /** @default false */
-            shortletInstantBook: Record<string, never>;
-            affiliateBusinessId?: string;
-        };
-        Object: Record<string, never>;
         ListListingsResponseDto: {
             listings: components["schemas"]["ListingSummaryDto"][];
             total: number;
@@ -3582,7 +6387,9 @@ export interface components {
             city: string;
             state: string;
             address?: string | null;
-            details?: Record<string, never> | null;
+            details?: {
+                [key: string]: unknown;
+            } | null;
             type: string;
             listingType: string;
             status: string;
@@ -3592,32 +6399,35 @@ export interface components {
             images: components["schemas"]["ListingImageDto"][];
             verifications: components["schemas"]["ListingVerificationDto"][];
             reviews: components["schemas"]["ListingReviewDto"][];
+            /** @description Why this listing, from public facts: verified, new, popular. */
+            why?: Record<string, never>[];
             _count: components["schemas"]["ListingCountDto"];
-            contentOrigin?: {
-                isOriginal: boolean;
-                originalPropertyId?: string;
-                originalCount?: number;
-                duplicateCount?: number;
-                originalTitle?: string | null;
-                originalAuthor?: {
-                    id?: string;
-                    name?: string | null;
-                    username?: string | null;
-                    image?: string | null;
-                } | null;
-            } | null;
+            contentOrigin?: components["schemas"]["ContentOriginDto"] | null;
+            /** @description Platform-set promoted label. Null when not promoted. */
+            isPromoted?: boolean;
+            promotedLabel?: string | null;
         };
         UpdateListingDto: {
             title?: string;
             description?: string;
             price?: number;
             currency?: string;
-            type?: Record<string, never>;
-            listingType?: Record<string, never>;
+            /** @enum {string} */
+            type?: "SHORTLET" | "RESIDENTIAL" | "COMMERCIAL" | "LAND";
+            /** @enum {string} */
+            listingType?: "SHORTLET" | "HOTEL" | "SALE" | "RENT";
+            /**
+             * @description Owner lifecycle moves (e.g. ACTIVE -> UNDER_OFFER/SOLD/RENTED/EXPIRED).
+             *     DRAFT is excluded — listings never move back to draft.
+             * @enum {string}
+             */
+            status?: "ACTIVE" | "UNDER_OFFER" | "SOLD" | "RENTED" | "EXPIRED";
             address?: string;
             city?: string;
             state?: string;
             country?: string;
+            lga?: string;
+            zipCode?: string;
             geoLat?: number;
             geoLong?: number;
             bedrooms?: number;
@@ -3626,7 +6436,8 @@ export interface components {
             details?: components["schemas"]["ListingDetailsDto"];
             amenities?: string[];
             imageUrls?: string[];
-            shortletCategory?: Record<string, never>;
+            /** @enum {string} */
+            shortletCategory?: "APARTMENT" | "HOTEL_ROOM" | "BOUTIQUE_HOTEL" | "VILLA" | "GUEST_HOUSE" | "APARTHOTEL";
             shortletBusinessName?: string;
             shortletMaxGuests?: number;
             shortletCheckInTime?: string;
@@ -3634,12 +6445,49 @@ export interface components {
             shortletHouseRules?: string;
             shortletInstantBook?: boolean;
         };
+        CreateSavedSearchDto: {
+            label?: string;
+            city?: string;
+            state?: string;
+            lga?: string;
+            /** @enum {string} */
+            listingType?: "SHORTLET" | "HOTEL" | "SALE" | "RENT";
+            /** @enum {string} */
+            propertyType?: "SHORTLET" | "RESIDENTIAL" | "COMMERCIAL" | "LAND";
+            minPrice?: number;
+            maxPrice?: number;
+            query?: string;
+            bedrooms?: number;
+            inAppEnabled?: boolean;
+            pushEnabled?: boolean;
+            emailEnabled?: boolean;
+            paused?: boolean;
+        };
+        UpdateSavedSearchDto: Record<string, never>;
+        SetFeedModeDto: {
+            /** @enum {string} */
+            mode: "for_you" | "following" | "latest";
+        };
+        TopicMuteDto: {
+            /** @enum {string} */
+            targetType: "HASHTAG" | "LISTING_TYPE";
+            /** @description Lowercased hashtag without '#' or an uppercase ListingType. */
+            value: string;
+        };
+        FeedSignalDto: {
+            /** @enum {string} */
+            kind: "NOT_INTERESTED" | "HIDE_AGENT";
+            /** @enum {string} */
+            targetType: "POST" | "PROPERTY" | "AGENT";
+            targetId: string;
+        };
         FeedAuthorDto: {
             id: string;
             name?: string | null;
             username?: string | null;
             image?: string | null;
             role: string;
+            roles?: string[];
             isVerified: boolean;
             location?: string | null;
             agency?: string | null;
@@ -3655,6 +6503,8 @@ export interface components {
             status: string;
             verifierId?: string | null;
             videoUrl?: string | null;
+            /** @description Claim deadline of the verification job; null when none is set. */
+            deadlineAt?: string | null;
             updatedAt?: string;
             verifier?: components["schemas"]["FeedAuthorDto"] | null;
         };
@@ -3666,31 +6516,37 @@ export interface components {
             currency: string;
             city: string;
             state: string;
-            details?: Record<string, never> | null;
+            details?: {
+                [key: string]: unknown;
+            } | null;
             type: string;
             listingType: string;
             status: string;
             images: components["schemas"]["FeedImageDto"][];
             verifications: components["schemas"]["FeedVerificationDto"][];
             isSaved: boolean;
-            contentOrigin?: {
-                isOriginal: boolean;
-                originalPropertyId?: string;
-                originalCount?: number;
-                duplicateCount?: number;
-                originalTitle?: string | null;
-                originalAuthor?: {
-                    id?: string;
-                    name?: string | null;
-                    username?: string | null;
-                    image?: string | null;
-                } | null;
-            } | null;
+            /** @description Shortlet booking flags, serialized from the property select. */
+            shortletInstantBook?: boolean;
+            shortletMaxGuests?: number;
+            contentOrigin?: components["schemas"]["ContentOriginDto"] | null;
+            /** @description Promoted label for discovery surfaces. Null when not promoted. */
+            isPromoted?: boolean;
+            promotedLabel?: string | null;
+        };
+        FeedTrustStatsDto: {
+            /** @description The author's listings that reached SOLD or RENTED. */
+            dealsClosed: number;
+            /** @description Reviews the author received. */
+            reviews: number;
         };
         SettlementEstimateDto: {
             verificationFee: number;
             successFeeAmount: number;
             total: number;
+        };
+        WhyReasonDto: {
+            code: string;
+            label: string;
         };
         FeedPostDto: {
             id: string;
@@ -3705,12 +6561,28 @@ export interface components {
             _count: {
                 likes: number;
                 comments: number;
+                reposts: number;
+                saves: number;
             };
             impressions: number;
             likedByIds: string[];
             isLiked: boolean;
+            /** @description Viewer has reposted this post (the Repost row exists). */
+            isReposted: boolean;
+            /** @description Viewer has bookmarked this post (the SavedPost row exists). */
+            isPostSaved: boolean;
+            /** @description Viewer has saved the linked listing (property save, not post save). */
             isSaved: boolean;
+            /** @description Counted proof of work on the author (see FeedTrustStatsDto). */
+            trustStats: components["schemas"]["FeedTrustStatsDto"];
             potentialEarnings?: components["schemas"]["SettlementEstimateDto"] | null;
+            /**
+             * @description Jobs view only: listing proximity to the viewer (city/state match).
+             * @enum {string|null}
+             */
+            jobProximity?: "SAME_CITY" | "SAME_STATE" | "OTHER" | null;
+            /** @description Why this listing: client-facing reason codes and labels, never scores. */
+            why: components["schemas"]["WhyReasonDto"][];
         };
         PostImageDto: {
             /** Format: uri */
@@ -3718,14 +6590,18 @@ export interface components {
             alt?: string;
         };
         SharedLivingInputDto: {
-            mode: Record<string, never>;
+            /** @enum {string} */
+            mode: "HAS_SPACE" | "NEED_SPACE" | "BUDDY_UP";
             title: string;
             description?: string;
             budget?: number;
             currency?: string;
-            budgetPeriod?: Record<string, never>;
-            spaceType?: Record<string, never>;
-            genderPreference?: Record<string, never>;
+            /** @enum {string} */
+            budgetPeriod?: "MONTHLY" | "YEARLY" | "FLEXIBLE";
+            /** @enum {string} */
+            spaceType?: "PRIVATE_ROOM" | "SHARED_ROOM" | "ENTIRE_PLACE";
+            /** @enum {string} */
+            genderPreference?: "ANY" | "MALE" | "FEMALE";
             city?: string;
             state?: string;
             country?: string;
@@ -3749,6 +6625,19 @@ export interface components {
         };
         AddCommentDto: {
             content: string;
+            /**
+             * @description Reply target. Must belong to the same post; replies to replies are
+             *     flattened to the top-level ancestor by the service (two visual levels
+             *     with @mentions, the Instagram-style pragmatic choice).
+             */
+            parentId?: string;
+        };
+        UpdateCommentDto: {
+            content: string;
+        };
+        ReportCommentDto: {
+            reason?: string;
+            details?: string;
         };
         ReportPostDto: {
             reason?: string;
@@ -3756,18 +6645,41 @@ export interface components {
         CreateStoryDto: {
             /** @enum {string} */
             type: "image" | "video";
+            /**
+             * @default FOLLOWERS
+             * @enum {string}
+             */
+            audience: "FOLLOWERS" | "CLOSE_FRIENDS" | "ONLY_ME";
             caption?: string;
             /** Format: uri */
             url: string;
             propertyId?: string;
+            /**
+             * @description Alias for propertyId in listing vocabulary. A story attaches to a durable
+             *     listing; sending either id is the same attach. Send only one of them.
+             */
+            listingId?: string;
         };
         UpdateStoryDto: {
             /** @enum {string} */
             type?: "image" | "video";
+            /**
+             * @default FOLLOWERS
+             * @enum {string}
+             */
+            audience: "FOLLOWERS" | "CLOSE_FRIENDS" | "ONLY_ME";
             caption?: string;
             /** Format: uri */
             url?: string;
             propertyId?: string;
+            /**
+             * @description Alias for propertyId in listing vocabulary. A story attaches to a durable
+             *     listing; sending either id is the same attach. Send only one of them.
+             */
+            listingId?: string;
+        };
+        ReportStoryDto: {
+            reason?: string;
         };
         StartConversationDto: {
             propertyId?: string;
@@ -3781,16 +6693,24 @@ export interface components {
             entityId?: string;
             seedMessage?: string;
         };
-        StartDealRoomDto: {
-            propertyId: string;
-            participantIds: string[];
-        };
         SendMessageDto: {
             content: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
         };
         SendMediaMessageDto: {
             /** @enum {string} */
-            mediaType: "image" | "video";
+            mediaType: "image" | "video" | "document";
+            /** @description Display name of a document attachment. */
+            fileName?: string;
+            /**
+             * @description MIME type of a document attachment.
+             * @enum {string}
+             */
+            mimeType?: "application/pdf" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document" | "text/plain";
+            /** @description Size in bytes of a document attachment. */
+            fileSize?: number;
             /** Format: uri */
             mediaUrl: string;
             caption?: string;
@@ -3806,49 +6726,52 @@ export interface components {
             note?: string;
         };
         RespondOfferDto: {
-            decision: Record<string, never>;
+            /** @enum {string} */
+            decision: "reject" | "accept" | "counter";
             counterAmount?: number;
             note?: string;
+        };
+        ReportConversationDto: {
+            reason?: string;
+            details?: string;
         };
         CreateEscrowDto: {
             conversationId: string;
             offerMessageId: string;
         };
+        CreatePropertyEscrowDto: {
+            conversationId: string;
+        };
         UpdateEscrowDto: {
+            /** @example paystack */
+            rail?: string;
             /** @enum {string} */
-            rail?: "flutterwave" | "monnify";
-            action: Record<string, never>;
+            action: "DELIVER" | "DISPUTE" | "RESOLVE_RELEASE" | "RESOLVE_REFUND" | "FUND" | "RELEASE" | "REFUND";
             note?: string;
             paymentIntentId?: string;
-        };
-        ReconcileWalletTopupDto: {
-            /** @enum {string} */
-            rail: "flutterwave" | "monnify";
-            reference: string;
-            amountNgn?: number;
-        };
-        SendWalletPaymentDto: {
-            recipient: string;
-            amountNgn: number;
-            note?: string;
-        };
-        RequestWalletWithdrawalDto: {
-            amountNgn: number;
-            bankName: string;
-            accountName: string;
-            accountNumber: string;
-            note?: string;
         };
         CreateCryptoDepositIntentDto: {
             /** @enum {string} */
             chain?: "BASE" | "SOL" | "ARC";
             amountNgn?: number;
         };
+        CreateEscrowFundingIntentDto: {
+            /** @enum {string} */
+            chain?: "BASE" | "SOL" | "ARC";
+        };
         UpsertUsdcRecipientDto: {
             /** @enum {string} */
             chain: "BASE" | "SOL" | "ARC";
             walletAddress: string;
             label?: string;
+        };
+        WithdrawUsdcDto: {
+            amountNgn: number;
+            /** @enum {string} */
+            chain: "BASE" | "SOL" | "ARC";
+            /** @description External USDC address that receives the treasury payout. */
+            address: string;
+            note?: string;
         };
         SweepTreasuryDto: {
             /** @enum {string} */
@@ -3872,6 +6795,41 @@ export interface components {
         SignContractDto: {
             signatureDataUrl: string;
         };
+        SubmitTourPresenceDto: {
+            latitude: number;
+            longitude: number;
+            accuracyM?: number;
+            photoUrl: string;
+            photoHash?: string;
+            /**
+             * @description How the photo was obtained. Only LIVE counts as presence.
+             * @enum {string}
+             */
+            captureSource?: "LIVE" | "UPLOAD";
+            mockLocation?: boolean;
+            emulator?: boolean;
+            spoofScore?: number;
+            /** @description Virtual room link the agent opens at Start (fixed so nobody tours early). */
+            videoUrl?: string;
+        };
+        ProposeRescheduleDto: {
+            /** @description ISO datetime both parties must agree to. Must be in the future. */
+            slot: string;
+            reason?: string;
+        };
+        RespondRescheduleDto: {
+            accept: boolean;
+        };
+        OpenDisputeDto: {
+            /** @enum {string} */
+            reason: "TOUR_NEVER_HAPPENED" | "AGENT_NEVER_SHOWED" | "WRONG_PROPERTY" | "TOUR_CUT_SHORT" | "UNSAFE_OR_ABUSIVE" | "OTHER";
+            note?: string;
+            evidence?: string[];
+        };
+        SubmitDisputeEvidenceDto: {
+            evidence: string[];
+            note?: string;
+        };
         CreateBookingHoldDto: {
             propertyId: string;
             checkIn: string;
@@ -3880,10 +6838,13 @@ export interface components {
             guestCount: Record<string, never>;
             roomId?: string;
             specialRequests?: string;
+            /** @enum {string} */
+            stayType?: "OVERNIGHT" | "DAY_USE";
+            durationHours?: number;
         };
         CreateBookingDto: {
-            /** @enum {string} */
-            rail?: "flutterwave" | "monnify";
+            /** @example paystack */
+            rail?: string;
             propertyId: string;
             checkIn: string;
             checkOut: string;
@@ -3891,23 +6852,122 @@ export interface components {
             guestCount: Record<string, never>;
             roomId?: string;
             specialRequests?: string;
+            /** @enum {string} */
+            stayType?: "OVERNIGHT" | "DAY_USE";
+            durationHours?: number;
             paymentIntentId?: string;
             holdId?: string;
         };
         BookingTokenDto: {
             token: string;
         };
-        UpdateBookingStatusDto: {
-            status: Record<string, never>;
+        CheckoutTokenDto: {
+            token?: string;
         };
+        DeclineBookingRequestDto: {
+            reason?: string;
+        };
+        UpdateBookingStatusDto: {
+            /** @enum {string} */
+            status: "COMPLETED" | "CONFIRMED" | "CANCELLED";
+        };
+        Object: Record<string, never>;
         UpdateShortletListingDto: {
             nightlyRate?: number;
             maxGuests?: number;
             instantBook?: boolean;
-            listingStatus?: Record<string, never>;
+            /** @enum {string} */
+            listingStatus?: "ACTIVE" | "EXPIRED";
             checkInTime?: string;
             checkOutTime?: string;
             houseRules?: string;
+        };
+        CreateGuestProfileDto: {
+            displayName: string;
+            phone?: string;
+            /** Format: email */
+            email?: string;
+            /** @description Scope the profile to one property. Omit for the whole portfolio. */
+            propertyId?: string;
+            /** @description Link a platform account, when the guest has one. */
+            userId?: string;
+            /** @enum {string} */
+            idType?: "PASSPORT" | "NIN" | "DRIVERS_LICENSE" | "VOTERS_CARD" | "OTHER";
+            /** @description Raw ID number. It is hashed on the way in and never stored. */
+            idNumber?: string;
+            notes?: string;
+            marketingConsent?: boolean;
+        };
+        UpdateGuestProfileDto: {
+            displayName?: string;
+            phone?: string;
+            /** Format: email */
+            email?: string;
+            /** @enum {string} */
+            idType?: "PASSPORT" | "NIN" | "DRIVERS_LICENSE" | "VOTERS_CARD" | "OTHER";
+            idNumber?: string;
+            notes?: string;
+            marketingConsent?: boolean;
+        };
+        EraseGuestProfileDto: {
+            reason?: string;
+        };
+        BindDeviceDto: {
+            deviceFingerprint: string;
+            deviceLabel?: string;
+            /** @description Required only when a host moves an already-bound pass. */
+            reason?: string;
+        };
+        RotatePassDto: {
+            deviceFingerprint: string;
+        };
+        InviteCompanionDto: {
+            companionUserId: string;
+        };
+        RevokePassDto: {
+            reason?: string;
+        };
+        StayLocationDto: {
+            latitude: number;
+            longitude: number;
+            accuracyM?: number;
+            mockLocation?: boolean;
+        };
+        CheckInPassDto: {
+            code: string;
+            deviceFingerprint?: string;
+            location?: components["schemas"]["StayLocationDto"];
+            clientTimestamp?: string;
+            idempotencyKey?: string;
+        };
+        CheckOutPassDto: {
+            code?: string;
+            deviceFingerprint?: string;
+            location?: components["schemas"]["StayLocationDto"];
+            clientTimestamp?: string;
+            idempotencyKey?: string;
+        };
+        OverrideCheckInDto: {
+            /** @enum {string} */
+            reason: "GUEST_AT_DESK_ID_CHECKED" | "PHONE_DEAD" | "LOCK_ISSUE" | "MANAGER_DECISION";
+            note?: string;
+            passId?: string;
+            deviceFingerprint?: string;
+            idempotencyKey?: string;
+        };
+        OfflineCheckInItemDto: {
+            bookingId: string;
+            code: string;
+            scannedAt?: string;
+            deviceFingerprint?: string;
+            location?: components["schemas"]["StayLocationDto"];
+            localEventId?: string;
+        };
+        SyncOfflineCheckInsDto: {
+            items: components["schemas"]["OfflineCheckInItemDto"][];
+        };
+        ReleasePayoutDto: {
+            reason?: string;
         };
         CreateServiceJobDto: {
             serviceProfileId: string;
@@ -3916,7 +6976,8 @@ export interface components {
             address: string;
         };
         UpdateServiceJobDto: {
-            action: Record<string, never>;
+            /** @enum {string} */
+            action: "ACCEPT_REQUEST" | "DECLINE_REQUEST" | "SET_QUOTE" | "MARK_IN_PROGRESS" | "MARK_COMPLETED" | "CONFIRM_PAYOUT" | "CANCEL_JOB" | "DISPUTE_JOB" | "RESUME_JOB";
             quotedPrice?: number;
             finalPrice?: number;
             note?: string;
@@ -3936,11 +6997,27 @@ export interface components {
             propertyId: string;
             notes?: string;
         };
+        VerificationEvidencePhotoDto: {
+            /** @description What the photo shows: Front, Street, Entrance, Interior, Documents... */
+            label: string;
+            /** Format: uri */
+            url: string;
+        };
+        VerificationCaptureDto: {
+            /** @enum {string} */
+            source?: "CAMERA" | "UPLOAD";
+            usedRealCamera?: boolean;
+            spoofScore?: number;
+            emulator?: boolean;
+            mockLocation?: boolean;
+            capturedAt?: string;
+        };
         VerificationDeviceDto: {
             userAgent?: string;
             platform?: string;
             language?: string;
             fingerprint?: string;
+            capture?: components["schemas"]["VerificationCaptureDto"];
         };
         SubmitVerificationEvidenceDto: {
             latitude: number;
@@ -3949,34 +7026,51 @@ export interface components {
             capturedAt?: string;
             /** Format: uri */
             evidenceUrl?: string;
+            /**
+             * @description The full labelled set captured on site (front, street, entrance...).
+             *     evidenceUrl stays the primary for older clients; every URL here is
+             *     secured and stored, never dropped.
+             */
+            evidenceUrls?: components["schemas"]["VerificationEvidencePhotoDto"][];
             checklist?: string[];
             notes?: string;
+            /**
+             * @description Perceptual dHash (16 hex chars) of the evidence photo, computed
+             *     on-device. The server compares it against the listing's own photos —
+             *     re-uploading a marketing photo as "evidence" is rejected.
+             */
+            imageHash?: string;
             device?: components["schemas"]["VerificationDeviceDto"];
         };
         SubmitVerificationDecisionDto: {
-            decision: Record<string, never>;
+            /** @enum {string} */
+            decision: "VERIFIED" | "REJECTED";
             notes: string;
             videoUrl?: string;
         };
         CreateCheckoutDto: {
-            /** @enum {string} */
-            rail?: "flutterwave" | "monnify";
+            /** @example paystack */
+            rail?: string;
             amountNgn: number;
             description: string;
             purpose: string;
+            /** @enum {string} */
+            checkoutMode?: "hosted" | "inline";
             referenceId?: string;
-            metadata?: Record<string, never>;
+            metadata?: {
+                [key: string]: string;
+            };
             successPath?: string;
             cancelPath?: string;
         };
         CompleteCheckoutDto: {
-            /** @enum {string} */
-            rail: "flutterwave" | "monnify";
+            /** @example paystack */
+            rail: string;
             reference: string;
         };
         UpsertProviderRecipientDto: {
-            /** @enum {string} */
-            rail: "flutterwave" | "monnify";
+            /** @example paystack */
+            rail: string;
             bankCode: string;
             accountNumber: string;
             accountName: string;
@@ -3987,7 +7081,9 @@ export interface components {
             entityId?: string;
             path?: string;
             source?: string;
-            metadata?: Record<string, never>;
+            metadata?: {
+                [key: string]: unknown;
+            };
         };
         CreateReviewDto: {
             revieweeId: string;
@@ -4004,18 +7100,13 @@ export interface components {
             /** @enum {string} */
             response: "ACCEPTED" | "DECLINED";
         };
-        ReviewWalletWithdrawalDto: {
-            action: Record<string, never>;
-            note?: string;
-        };
-        IncreaseTrustScoreDto: {
-            amount: number;
-        };
         CreateInventoryGroupDto: {
             name: string;
             category: string;
-            cover: string;
+            cover?: string;
             location: string;
+            /** @description Optional spine link: the listing this stock belongs to (must be yours). */
+            propertyId?: string;
             trust?: number;
         };
         UpdateInventoryGroupDto: {
@@ -4023,6 +7114,8 @@ export interface components {
             category?: string;
             cover?: string;
             location?: string;
+            /** @description Link (or unlink with null) the listing this stock belongs to. */
+            propertyId?: string | null;
             trust?: number;
         };
         CreateInventoryUnitDto: {
@@ -4032,6 +7125,10 @@ export interface components {
             size?: string;
             /** @enum {string} */
             status?: "Available" | "Hidden" | "Sold Out";
+            /** @description Optional spine link: the room this unit represents (must be yours). */
+            roomId?: string;
+            /** @description Optional spine link: the booking currently holding this unit. */
+            bookingId?: string;
         };
         UpdateInventoryUnitDto: {
             name?: string;
@@ -4040,9 +7137,29 @@ export interface components {
             size?: string;
             /** @enum {string} */
             status?: "Available" | "Hidden" | "Sold Out";
+            /** @description Link (or unlink with null) the room this unit represents. */
+            roomId?: string | null;
+            /** @description Link (or unlink with null) the booking holding this unit. */
+            bookingId?: string | null;
+        };
+        UpdateBusinessDto: {
+            /** @description Display name. Mirrors User.agency so the workspace header stays true. */
+            name?: string | null;
+            category?: string | null;
+            address?: string | null;
+            /** Format: email */
+            email?: string | null;
+            website?: string | null;
+            contactPerson?: string | null;
+            registrationNumber?: string | null;
         };
         RequestPhoneVerificationDto: {
             phone: string;
+            /**
+             * @description Country code for local numbers starting with 0 (e.g. `+233` Ghana,
+             *     `+254` Kenya). Defaults to `+234` Nigeria. `+` numbers ignore it.
+             */
+            countryCode?: string;
         };
         VerifyPhoneDto: {
             phone: string;
@@ -4081,12 +7198,152 @@ export interface components {
             beds?: number;
             sizeSqM?: number;
             nightlyRate?: number;
-            status?: Record<string, never>;
+            /** @enum {string} */
+            status?: "AVAILABLE" | "OCCUPIED" | "DIRTY" | "CLEANING" | "MAINTENANCE";
             amenities?: string[];
             images?: string[];
         };
-        AttributeReferralDto: {
+        PostFolioEntryDto: {
+            /** @enum {string} */
+            type: "CHARGE" | "PAYMENT" | "DEPOSIT" | "REFUND";
+            /** @description CHARGE: ROOM, EXTRA, TAX, DAMAGE, MISC. Settlement: CASH, TRANSFER, CARD, DEPOSIT, REFUND. */
             code: string;
+            /** @description Whole naira, positive. */
+            amount: number;
+            description?: string;
+            /** @description Client-generated; a retry with the same key returns the first line. */
+            idempotencyKey: string;
+            /** @description Existing invoice that proves a payment. */
+            invoiceId?: string;
+            /** @description Existing rail transaction that proves a payment. */
+            transactionId?: string;
+            /** @description Existing NGN ledger entry that proves a payment. */
+            walletLedgerEntryId?: string;
+            /** @description Cash or bank receipt when no platform row exists. */
+            receiptNo?: string;
+        };
+        ReverseFolioEntryDto: {
+            reason: string;
+        };
+        DepositDto: {
+            amount: number;
+            idempotencyKey: string;
+            description?: string;
+            invoiceId?: string;
+            transactionId?: string;
+            walletLedgerEntryId?: string;
+            receiptNo?: string;
+        };
+        NoShowFeeDto: {
+            amount: number;
+            reason?: string;
+        };
+        ReleaseDepositDto: {
+            amount: number;
+            reason: string;
+            idempotencyKey: string;
+            /** @description An existing refund credit that already proves the money. */
+            walletLedgerEntryId?: string;
+            /** @description Cash or bank refund receipt when no platform row exists. */
+            receiptNo?: string;
+            /** @description Credit the guest wallet through the ledger (default true). */
+            viaWallet?: boolean;
+        };
+        CloseDayDto: {
+            /** @description Operating day to close, YYYY-MM-DD. Defaults to the property business date. */
+            businessDate?: string;
+            /** @description Close despite blockers. Requires a reason and is recorded on the close. */
+            force?: boolean;
+            reason?: string;
+            notes?: string;
+        };
+        ReopenDayDto: {
+            reason: string;
+        };
+        OpenShiftDto: {
+            /** @description Cash the operator starts the drawer with, whole NGN. */
+            openingFloat: number;
+            notes?: string;
+        };
+        CashMovementDto: {
+            /** @enum {string} */
+            type: "CASH_IN" | "CASH_OUT" | "DROP" | "PAID_OUT";
+            amount: number;
+            reason?: string;
+            /** @description Receipt or bank reference for the movement. */
+            reference?: string;
+            /** @description Folio line this movement settles, when it is a guest payment. */
+            folioEntryId?: string;
+            idempotencyKey: string;
+        };
+        CloseShiftDto: {
+            /** @description Cash counted in the drawer at close, whole NGN. */
+            declaredCash: number;
+            notes?: string;
+        };
+        ResolveDiscrepancyDto: {
+            /**
+             * @description KEEP_DESK trusts the front desk, KEEP_HOUSEKEEPING trusts the room board.
+             * @enum {string}
+             */
+            resolution: "KEEP_DESK" | "KEEP_HOUSEKEEPING" | "SET_STATUS";
+            /**
+             * @description Required when the resolution is SET_STATUS.
+             * @enum {string}
+             */
+            status?: "AVAILABLE" | "OCCUPIED" | "DIRTY" | "CLEANING" | "MAINTENANCE";
+            reason: string;
+        };
+        InviteTeamMemberDto: {
+            /** @description Exactly one of userId or email identifies the person. */
+            userId?: string;
+            email?: string;
+            /** @enum {string} */
+            role: "MANAGER" | "FRONT_DESK";
+        };
+        UpdateTeamRoleDto: {
+            /** @enum {string} */
+            role: "MANAGER" | "FRONT_DESK";
+        };
+        AddHandoverNoteDto: {
+            note: string;
+            /** @description The operating day the note belongs to. Defaults to today (Lagos). */
+            businessDate?: string;
+        };
+        CreateBlockedDateDto: {
+            /** @description First blocked night, YYYY-MM-DD. */
+            startDate: string;
+            /** @description Check-out style end date (exclusive). Defaults to one night. */
+            endDate?: string;
+            /** @description Hotel unit to block. Omit to block the whole listing. */
+            roomId?: string;
+            reason?: string;
+        };
+        UpsertRateDayDto: {
+            date: string;
+            /** @description Room type the row applies to. Omit for every room type. */
+            roomType?: string;
+            /** @description Whole NGN override. Null clears it back to the room's rate. */
+            price?: number | null;
+            minStay?: number | null;
+            closedToArrival?: boolean;
+            closedToDeparture?: boolean;
+            /** @description Closed means no stay may include this date. */
+            closed?: boolean;
+            note?: string | null;
+        };
+        BulkRateCalendarDto: {
+            from: string;
+            to: string;
+            roomType?: string;
+            /** @description 0=Sunday .. 6=Saturday. Omit for every day in the range. */
+            weekdays?: number[];
+            price?: number | null;
+            minStay?: number | null;
+            closedToArrival?: boolean;
+            closedToDeparture?: boolean;
+            closed?: boolean;
+            note?: string | null;
         };
         SubmitFeedbackDto: {
             category: string;
@@ -4094,6 +7351,36 @@ export interface components {
             contact?: string;
             /** @enum {string} */
             kind?: "feature" | "bug" | "improvement" | "other";
+        };
+        CreateSharedLivingRequestDto: {
+            postId: string;
+            moveInDate?: string;
+            durationMonths?: number;
+            occupants?: number;
+            message?: string;
+        };
+        UpdateSharedLivingRequestDto: {
+            /** @enum {string} */
+            action: "APPROVE" | "DECLINE" | "CANCEL";
+        };
+        UpdateSharedLivingPostStatusDto: {
+            /** @enum {string} */
+            status: "ACTIVE" | "PAUSED" | "MATCHED" | "CLOSED";
+        };
+        ConfirmMoveInDto: {
+            code: string;
+        };
+        CreateCalendarFeedDto: {
+            /** @enum {string} */
+            direction: "IMPORT" | "EXPORT";
+            name: string;
+            /** @description Optional: one room's calendar. Omit for the whole property. */
+            roomId?: string;
+            /**
+             * Format: uri
+             * @description Required for IMPORT: the https iCal URL to subscribe to.
+             */
+            url?: string;
         };
     };
     responses: never;
@@ -4176,9 +7463,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": Record<string, never>;
-                };
+                content?: never;
             };
         };
     };
@@ -4245,6 +7530,48 @@ export interface operations {
             };
         };
     };
+    AuthController_verifyEmailOtp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyEmailOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_resendEmailOtp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResendEmailOtpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     AuthController_logout: {
         parameters: {
             query?: never;
@@ -4263,6 +7590,103 @@ export interface operations {
         };
     };
     AuthController_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_changePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_deleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_sessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    AuthController_revokeSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_revokeOtherSessions: {
         parameters: {
             query?: never;
             header?: never;
@@ -4343,7 +7767,24 @@ export interface operations {
             };
         };
     };
-    AuthController_setOnboardingRole: {
+    AuthController_thirdwebConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AuthController_thirdwebExchange: {
         parameters: {
             query?: never;
             header?: never;
@@ -4352,11 +7793,11 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OnboardingRoleDto"];
+                "application/json": components["schemas"]["ThirdwebExchangeDto"];
             };
         };
         responses: {
-            201: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4364,14 +7805,18 @@ export interface operations {
             };
         };
     };
-    AuthController_completeOnboarding: {
+    AuthController_thirdwebLink: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ThirdwebLinkDto"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -4421,20 +7866,18 @@ export interface operations {
             };
         };
     };
-    AuthController_becomeAgent: {
+    AuthController_removeRole: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                role: string;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BecomeAgentDto"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            201: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4442,10 +7885,10 @@ export interface operations {
             };
         };
     };
-    NotificationsController_getNotifications: {
+    AuthController_getUpgradeEligibility: {
         parameters: {
             query?: {
-                limit?: number;
+                role?: string;
             };
             header?: never;
             path?: never;
@@ -4458,6 +7901,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    NotificationsController_getNotifications: {
+        parameters: {
+            query?: {
+                limit?: number;
+                /**
+                 * @description Opaque keyset cursor from `X-Next-Cursor` (createdAt + id of the last
+                 *     row). Omitted starts from the newest notification.
+                 */
+                cursor?: string;
+                /**
+                 * @description Collapse the inbox by object (listing, conversation, deal). Omitted keeps
+                 *     the flat list old clients expect; each row still carries its group key.
+                 */
+                grouped?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -4502,7 +7976,11 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateNotificationPreferencesDto"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -4599,6 +8077,125 @@ export interface operations {
             };
         };
     };
+    ReferralsController_getMyReferralCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    ReferralsController_getOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ReferralsController_getStats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ReferralsController_getPayouts: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ReferralsController_attributeReferral: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttributeReferralDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    TrustEventsController_recordEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordTrustEventDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     UsersController_getMe: {
         parameters: {
             query?: never;
@@ -4633,9 +8230,31 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": Record<string, never>;
+                content?: never;
+            };
+        };
+    };
+    UsersController_getUserListings: {
+        parameters: {
+            query?: {
+                status?: string;
+                type?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
                 };
+                content?: never;
             };
         };
     };
@@ -4660,25 +8279,22 @@ export interface operations {
             };
         };
     };
-    UsersController_getUser: {
+    UsersController_getPublicUser: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                userId: string;
+                id: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description A public user profile. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": components["schemas"]["UserDto"];
-                };
+                content?: never;
             };
         };
     };
@@ -4689,7 +8305,7 @@ export interface operations {
             };
             header?: never;
             path: {
-                userId: string;
+                id: string;
             };
             cookie?: never;
         };
@@ -4710,7 +8326,7 @@ export interface operations {
             };
             header?: never;
             path: {
-                userId: string;
+                id: string;
             };
             cookie?: never;
         };
@@ -4724,34 +8340,26 @@ export interface operations {
             };
         };
     };
-    UsersController_getUserListings: {
+    UsersController_getPublicInvite: {
         parameters: {
-            query?: {
-                status?: string;
-                type?: string;
-                page?: number;
-                limit?: number;
-            };
+            query?: never;
             header?: never;
             path: {
-                userId: string;
+                username: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Paginated public listings for a user. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": components["schemas"]["UserListingsResponseDto"];
-                };
+                content?: never;
             };
         };
     };
-    UsersController_getPublicInvite: {
+    UsersController_getAttestEligibility: {
         parameters: {
             query?: never;
             header?: never;
@@ -4812,29 +8420,6 @@ export interface operations {
             };
         };
     };
-    TrustEventsController_recordEvent: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RecordTrustEventDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
     AttestationRewardsController_getRewards: {
         parameters: {
             query?: never;
@@ -4871,23 +8456,6 @@ export interface operations {
             };
         };
     };
-    AttestationRewardsController_getBadgeEligibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     AttestationRewardsController_claimReward: {
         parameters: {
             query?: never;
@@ -4898,27 +8466,6 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AttestationRewardsController_applyBonus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ApplyBonusDto"];
-            };
-        };
         responses: {
             201: {
                 headers: {
@@ -4949,9 +8496,97 @@ export interface operations {
             };
         };
     };
-    AttestationRewardsController_listHeldRewards: {
+    WalletController_getOverview: {
         parameters: {
             query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WalletController_topup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReconcileWalletTopupDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    WalletController_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendWalletPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WalletController_withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestWalletWithdrawalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    WalletController_listTransactions: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                type?: "wallet_topup" | "wallet_transfer" | "wallet_withdrawal" | "ledger_shortlet_payout" | "ledger_service_payout" | "ledger_bonus_payout" | "ledger_verification_payout" | "ledger_adjustment" | "ledger_withdrawal_reversal";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -4968,7 +8603,7 @@ export interface operations {
             };
         };
     };
-    AttestationRewardsController_reviewHeldReward: {
+    WalletController_getTransaction: {
         parameters: {
             query?: never;
             header?: never;
@@ -4979,7 +8614,49 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            201: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    WalletController_getPayoutAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    WalletController_savePayoutAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertPayoutAccountDto"];
+            };
+        };
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4987,7 +8664,7 @@ export interface operations {
             };
         };
     };
-    UploadController_uploadFile: {
+    InvoicesController_listMine: {
         parameters: {
             query?: never;
             header?: never;
@@ -5001,6 +8678,46 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    InvoicesController_getInvoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceRef: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    UploadController_uploadFile: {
+        parameters: {
+            query?: {
+                sensitive?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -5024,6 +8741,46 @@ export interface operations {
                 content: {
                     "application/json": Record<string, never>;
                 };
+            };
+        };
+    };
+    UploadController_jobStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    UploadController_signedUrl: {
+        parameters: {
+            query?: {
+                fileUrl?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -5095,6 +8852,83 @@ export interface operations {
             };
         };
     };
+    LocationController_states: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    LocationController_lgas: {
+        parameters: {
+            query?: {
+                state?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    LocationController_postcode: {
+        parameters: {
+            query?: {
+                q?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    LocationController_postcodeReverse: {
+        parameters: {
+            query?: {
+                lat?: number;
+                lng?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     LocationController_ip: {
         parameters: {
             query?: never;
@@ -5117,17 +8951,19 @@ export interface operations {
     ListingsController_listListings: {
         parameters: {
             query?: {
-                type?: components["schemas"]["Object"];
-                listingType?: components["schemas"]["Object"];
+                type?: "SHORTLET" | "RESIDENTIAL" | "COMMERCIAL" | "LAND";
+                listingType?: "SHORTLET" | "HOTEL" | "SALE" | "RENT";
                 city?: string;
                 state?: string;
+                lga?: string;
+                postcode?: string;
                 minPrice?: number;
                 maxPrice?: number;
                 bedrooms?: number;
-                status?: components["schemas"]["Object"];
+                status?: "DRAFT" | "ACTIVE" | "UNDER_OFFER" | "SOLD" | "RENTED" | "EXPIRED";
                 page?: number;
                 limit?: number;
-                sort?: components["schemas"]["Object"];
+                sort?: "price_asc" | "price_desc" | "newest";
                 q?: string;
             };
             header?: never;
@@ -5249,16 +9085,77 @@ export interface operations {
             };
         };
     };
-    ListingsController_getSettlementEstimate: {
+    SavedSearchesController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SavedSearchesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSavedSearchDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SavedSearchesController_remove: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                propertyId: string;
+                savedSearchId: string;
             };
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SavedSearchesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                savedSearchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSavedSearchDto"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -5273,6 +9170,11 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
+                /**
+                 * @description Feed tab. Omitted keeps the last mode this user had open (For you for
+                 *     legacy clients that never send it). Sending it persists the choice.
+                 */
+                mode?: "for_you" | "following" | "latest";
             };
             header?: never;
             path?: never;
@@ -5284,11 +9186,13 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
-    FeedController_getTrustMilestone: {
+    FeedController_getFeedMode: {
         parameters: {
             query?: never;
             header?: never;
@@ -5305,11 +9209,230 @@ export interface operations {
             };
         };
     };
+    FeedController_setFeedMode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetFeedModeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_getSavedPosts: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /**
+                 * @description Feed tab. Omitted keeps the last mode this user had open (For you for
+                 *     legacy clients that never send it). Sending it persists the choice.
+                 */
+                mode?: "for_you" | "following" | "latest";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_listMyPosts: {
+        parameters: {
+            query?: {
+                limit?: number;
+                /** @description Opaque keyset token: the X-Next-Cursor of the previous page. */
+                cursor?: string;
+                /** @description Omitted returns every post. Case-insensitive: TEXT and text both work. */
+                type?: "text" | "shared_living" | "service";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_listFeedSignals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_addFeedSignal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedSignalDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_listTopicMutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_addTopicMute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TopicMuteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_removeTopicMute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                targetType: string;
+                value: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_removeFeedSignal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: string;
+                targetType: string;
+                targetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedController_getJobsFeed: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /**
+                 * @description Feed tab. Omitted keeps the last mode this user had open (For you for
+                 *     legacy clients that never send it). Sending it persists the choice.
+                 */
+                mode?: "for_you" | "following" | "latest";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Public verification jobs feed: all UNVERIFIED listings (DRAFT legacy included), ranked city > state > other. Anyone can browse; only verified agents can claim. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedPostDto"][];
+                };
+            };
+        };
+    };
     FeedController_getExplore: {
         parameters: {
             query?: {
                 page?: number;
                 limit?: number;
+                /**
+                 * @description Feed tab. Omitted keeps the last mode this user had open (For you for
+                 *     legacy clients that never send it). Sending it persists the choice.
+                 */
+                mode?: "for_you" | "following" | "latest";
             };
             header?: never;
             path?: never;
@@ -5410,10 +9533,111 @@ export interface operations {
             };
         };
     };
+    SocialController_sharePost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                postId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_repostPost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                postId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_undoRepost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                postId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_savePost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                postId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_unsavePost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                postId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     SocialController_getComments: {
         parameters: {
             query?: {
                 limit?: number;
+                /**
+                 * @description Id of the last top-level comment on the previous page. Pages go oldest
+                 *     cursor first, newest comments first, so a client prepends nothing and
+                 *     simply asks for the next page with the returned `nextCursor`.
+                 */
+                cursor?: string;
             };
             header?: never;
             path: {
@@ -5443,6 +9667,90 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AddCommentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_toggleCommentLike: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                commentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_deleteComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                commentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_updateComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                commentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_reportComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                commentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportCommentDto"];
             };
         };
         responses: {
@@ -5614,6 +9922,67 @@ export interface operations {
             };
         };
     };
+    SocialController_reportStory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                storyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportStoryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_getStoryViewers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                storyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SocialController_getListingHighlights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     SocialController_saveProperty: {
         parameters: {
             query?: never;
@@ -5688,6 +10057,78 @@ export interface operations {
             };
         };
     };
+    ConversationsController_listMessageRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_listBlockedUsers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_blockUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_unblockUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     ConversationsController_startConversation: {
         parameters: {
             query?: never;
@@ -5730,20 +10171,16 @@ export interface operations {
             };
         };
     };
-    ConversationsController_startDealRoom: {
+    ConversationsController_getMyInspections: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StartDealRoomDto"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            201: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5752,6 +10189,28 @@ export interface operations {
         };
     };
     ConversationsController_getThread: {
+        parameters: {
+            query?: {
+                before?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_deleteConversation: {
         parameters: {
             query?: never;
             header?: never;
@@ -5770,7 +10229,45 @@ export interface operations {
             };
         };
     };
-    ConversationsController_deleteConversation: {
+    ConversationsController_acceptMessageRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_declineMessageRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_getTimeline: {
         parameters: {
             query?: never;
             header?: never;
@@ -5816,7 +10313,33 @@ export interface operations {
     };
     ConversationsController_getRealtimeMessages: {
         parameters: {
-            query?: never;
+            query?: {
+                before?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ConversationsController_searchMessages: {
+        parameters: {
+            query: {
+                q: string;
+                cursor?: string;
+                limit?: number;
+            };
             header?: never;
             path: {
                 conversationId: string;
@@ -6101,6 +10624,29 @@ export interface operations {
             };
         };
     };
+    ConversationsController_reportConversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportConversationDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     EscrowController_createEscrow: {
         parameters: {
             query?: never;
@@ -6119,6 +10665,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    EscrowController_createPropertyEscrow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePropertyEscrowDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -6141,110 +10710,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
-            };
-        };
-    };
-    WalletController_getOverview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    WalletController_topup: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReconcileWalletTopupDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
                 content: {
                     "application/json": Record<string, never>;
                 };
-            };
-        };
-    };
-    WalletController_send: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SendWalletPaymentDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    WalletController_withdraw: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RequestWalletWithdrawalDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    WalletController_listTransactions: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-                type?: components["schemas"]["Object"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -6305,6 +10773,29 @@ export interface operations {
             };
         };
     };
+    CryptoController_createEscrowFundingIntent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEscrowFundingIntentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     CryptoController_upsertRecipient: {
         parameters: {
             query?: never;
@@ -6326,22 +10817,24 @@ export interface operations {
             };
         };
     };
-    CryptoController_handleCircleWebhook: {
+    CryptoController_withdrawUsdc: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WithdrawUsdcDto"];
+            };
+        };
         responses: {
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": Record<string, never>;
-                };
+                content?: never;
             };
         };
     };
@@ -6379,9 +10872,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": Record<string, never>;
-                };
+                content?: never;
             };
         };
     };
@@ -6402,9 +10893,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": Record<string, never>;
-                };
+                content?: never;
             };
         };
     };
@@ -6426,6 +10915,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    TreasuryController_settleUsdcWithdrawal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -6488,31 +10998,12 @@ export interface operations {
             };
         };
     };
-    InvoicesController_listMine: {
+    TourController_getTourState: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    InvoicesController_getInvoice: {
-        parameters: {
-            query?: {
-                admin?: string;
-            };
-            header?: never;
             path: {
-                invoiceRef: string;
+                transactionId: string;
             };
             cookie?: never;
         };
@@ -6526,22 +11017,234 @@ export interface operations {
             };
         };
     };
-    InvoicesController_getInvoiceAdmin: {
+    TourController_submitPresence: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                invoiceRef: string;
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitTourPresenceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_confirmTour: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    TourController_buyerStartTour: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_recordJoin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_proposeReschedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposeRescheduleDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_respondReschedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RespondRescheduleDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_openDispute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenDisputeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_addEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitDisputeEvidenceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_escalateDispute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TourController_confirmHandover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CallsController_createCallToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -6659,7 +11362,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BookingTokenDto"];
+                "application/json": components["schemas"]["CheckoutTokenDto"];
             };
         };
         responses: {
@@ -6690,6 +11393,69 @@ export interface operations {
             };
         };
     };
+    BookingsController_listHostRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BookingsController_approveRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    BookingsController_declineRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeclineBookingRequestDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     BookingsController_updateBookingStatus: {
         parameters: {
             query?: never;
@@ -6709,7 +11475,30 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    BookingsController_cancelBookingAsGuest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -6718,25 +11507,6 @@ export interface operations {
             query?: never;
             header?: never;
             path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BookingsController_getBooking: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                bookingId: string;
-            };
             cookie?: never;
         };
         requestBody?: never;
@@ -6789,6 +11559,28 @@ export interface operations {
             };
         };
     };
+    BookingsController_shortletAvailability: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path: {
+                listingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     BookingsController_updateShortlet: {
         parameters: {
             query?: never;
@@ -6805,6 +11597,566 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GuestProfilesController_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GuestProfilesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateGuestProfileDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GuestProfilesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                guestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GuestProfilesController_erase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                guestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EraseGuestProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    GuestProfilesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                guestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateGuestProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GuestProfilesController_export: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                guestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_passKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_listPasses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_mintPasses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_bindDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+                passId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BindDeviceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_rotate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+                passId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RotatePassDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_inviteCompanion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteCompanionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+                passId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokePassDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_checkIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckInPassDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_checkOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckOutPassDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_override: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OverrideCheckInDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_syncOffline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncOfflineCheckInsDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_board: {
+        parameters: {
+            query: {
+                propertyId: string;
+                date?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_arrivalsList: {
+        parameters: {
+            query: {
+                propertyId: string;
+                date?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_inHouse: {
+        parameters: {
+            query: {
+                propertyId: string;
+                date?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_departures: {
+        parameters: {
+            query: {
+                propertyId: string;
+                date?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_exceptions: {
+        parameters: {
+            query: {
+                propertyId: string;
+                date?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    StaysController_timeline: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_payoutStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StaysController_releasePayout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleasePayoutDto"];
+            };
+        };
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6967,13 +12319,30 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_getMyRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
                 content: {
                     "application/json": Record<string, never>[];
                 };
             };
         };
     };
-    VerificationController_getMyRequests: {
+    VerificationController_getMyJobs: {
         parameters: {
             query?: never;
             header?: never;
@@ -7034,6 +12403,139 @@ export interface operations {
             };
         };
     };
+    VerificationController_release: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_getTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_proposeVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_confirmVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_declineVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_markArrived: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    VerificationController_confirmAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                verificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     VerificationController_submitEvidence: {
         parameters: {
             query?: never;
@@ -7050,23 +12552,6 @@ export interface operations {
         };
         responses: {
             201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    VerificationController_getMyJobs: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7093,7 +12578,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -7154,9 +12641,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": Record<string, never>;
-                };
+                content?: never;
             };
         };
     };
@@ -7217,11 +12702,13 @@ export interface operations {
             };
         };
     };
-    PaymentsController_handleFlutterwaveWebhook: {
+    PaymentsController_handleGenericWebhook: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                rail: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -7234,7 +12721,7 @@ export interface operations {
             };
         };
     };
-    PaymentsController_handleMonnifyWebhook: {
+    PaymentsController_handlePaystackWebhook: {
         parameters: {
             query?: never;
             header?: never;
@@ -7312,54 +12799,6 @@ export interface operations {
             };
         };
     };
-    ReviewsController_list: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                userId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
-    PropertyReviewsController_list: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                propertyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
     AffiliationsController_sendInvite: {
         parameters: {
             query?: never;
@@ -7409,6 +12848,25 @@ export interface operations {
             query?: never;
             header?: never;
             path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AffiliationsController_cancelInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inviteId: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -7529,223 +12987,6 @@ export interface operations {
             };
         };
     };
-    AdminController_getWithdrawals: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_reviewWithdrawal: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                withdrawalId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReviewWalletWithdrawalDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_getAlerts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_getUpgradeRequests: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
-    AdminController_approveUpgradeRequest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                requestId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_rejectUpgradeRequest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                requestId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_increaseTrustScore: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                userId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["IncreaseTrustScoreDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_getAnalyticsEvents: {
-        parameters: {
-            query?: {
-                eventType?: string;
-                startDate?: string;
-                endDate?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_getFeedback: {
-        parameters: {
-            query?: {
-                limit?: number;
-                includeRead?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
-    AdminController_getFeedbackCounts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminController_markFeedbackRead: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                feedbackId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     CronController_cleanupMedia: {
         parameters: {
             query?: never;
@@ -7803,7 +13044,64 @@ export interface operations {
             };
         };
     };
+    CronController_completePastStays: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     CronController_expireListings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    CronController_decayTrustScores: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    CronController_flushEngagementNotifications: {
         parameters: {
             query?: never;
             header?: never;
@@ -7858,91 +13156,6 @@ export interface operations {
             };
         };
     };
-    ReadModelsController_getAgentLayout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ReadModelsController_getAgentDashboard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ReadModelsController_getAgentCalendar: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ReadModelsController_getAgentCrm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ReadModelsController_getEarn: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     ReadModelsController_listWalletContracts: {
         parameters: {
             query?: never;
@@ -7979,44 +13192,6 @@ export interface operations {
             };
         };
     };
-    ReadModelsController_getStoryViewer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                storyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ReadModelsController_getReels: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
     ReadModelsController_getListingRegistry: {
         parameters: {
             query?: never;
@@ -8037,25 +13212,6 @@ export interface operations {
         };
     };
     ReadModelsController_getListingsSitemap: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    ReadModelsController_getServicesSitemap: {
         parameters: {
             query?: never;
             header?: never;
@@ -8229,6 +13385,80 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["UpdateInventoryUnitDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BusinessController_getStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    BusinessController_getHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BusinessController_getIdentity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BusinessController_updateIdentity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBusinessDto"];
             };
         };
         responses: {
@@ -8419,6 +13649,23 @@ export interface operations {
             };
         };
     };
+    KycController_getAttestationConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     KycController_confirmAttestation: {
         parameters: {
             query?: never;
@@ -8569,11 +13816,13 @@ export interface operations {
             };
         };
     };
-    ReferralsController_getMyReferralCode: {
+    RecordsController_getFolio: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                bookingId: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -8588,7 +13837,1002 @@ export interface operations {
             };
         };
     };
-    ReferralsController_getOverview: {
+    RecordsController_syncFolio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_postEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostFolioEntryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_reverseEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+                entryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseFolioEntryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_closeFolio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_postDeposit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DepositDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_chargeNoShowFee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoShowFeeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_releaseDeposit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseDepositDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_closeDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseDayDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_reopenDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReopenDayDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_getDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_listDays: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_listShifts: {
+        parameters: {
+            query?: {
+                status?: "OPEN" | "CLOSED";
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_openShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenShiftDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_addMovement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                shiftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CashMovementDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_closeShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                shiftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseShiftDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_getShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                shiftId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_report: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                /** @description json (default) or csv download. */
+                format?: "csv" | "json";
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+                report: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    RecordsController_createExport: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                /** @description json (default) or csv download. */
+                format?: "csv" | "json";
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+                report: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_downloadExport: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: never;
+            path: {
+                exportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    RecordsController_roomStateHistory: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+                roomId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_scanDiscrepancies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_listDiscrepancies: {
+        parameters: {
+            query?: {
+                status?: "OPEN" | "RESOLVED";
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_resolveDiscrepancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveDiscrepancyDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecordsController_runReconciliation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    RecordsController_latestReconciliation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    TeamController_listMembers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    TeamController_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteTeamMemberDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                memberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_updateRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                memberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTeamRoleDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_listHandoverNotes: {
+        parameters: {
+            query?: {
+                businessDate?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_addHandoverNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddHandoverNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_acknowledgeHandover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    BlockedDatesController_list: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BlockedDatesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBlockedDateDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BlockedDatesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                blockedDateId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RateCalendarController_list: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                roomType?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RateCalendarController_upsert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertRateDayDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RateCalendarController_quote: {
+        parameters: {
+            query: {
+                checkIn: string;
+                checkOut: string;
+                roomType?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RateCalendarController_bulk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkRateCalendarDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RateCalendarController_clear: {
+        parameters: {
+            query?: {
+                roomType?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FeedbackController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitFeedbackDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ResetController_resetDatabase: {
+        parameters: {
+            query?: never;
+            header: {
+                "x-cron-secret": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listDisputes: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_resolveDispute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_getPayments: {
+        parameters: {
+            query?: {
+                limit?: string;
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_getPaymentsSummary: {
         parameters: {
             query?: never;
             header?: never;
@@ -8605,7 +14849,593 @@ export interface operations {
             };
         };
     };
-    ReferralsController_attributeReferral: {
+    AdminController_listReports: {
+        parameters: {
+            query?: {
+                status?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_dismissReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_removeReportedPost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_warnReportedUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listUpgradeRequests: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_approveUpgradeRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_rejectUpgradeRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listKycRequests: {
+        parameters: {
+            query?: {
+                status?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_getKycRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_approveKycRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    AdminController_rejectKycRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    AdminController_listWithdrawals: {
+        parameters: {
+            query?: {
+                status?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_reviewWithdrawal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listHeldRewards: {
+        parameters: {
+            query?: {
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_reviewReward: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listAlerts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_walletIntegrity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_runWalletIntegrity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_adjustTrustScore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_applyPenalty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    AdminController_listUsers: {
+        parameters: {
+            query?: {
+                q?: string;
+                role?: string;
+                accountStatus?: string;
+                verified?: string;
+                limit?: string;
+                offset?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_getAdminUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listBusinesses: {
+        parameters: {
+            query?: {
+                q?: string;
+                role?: string;
+                status?: string;
+                accountStatus?: string;
+                verified?: string;
+                limit?: string;
+                offset?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_getBusiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listAnalyticsEvents: {
+        parameters: {
+            query?: {
+                eventType?: string;
+                startDate?: string;
+                endDate?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_getActivationFunnel: {
+        parameters: {
+            query?: {
+                days?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_listFeedback: {
+        parameters: {
+            query?: {
+                limit?: string;
+                includeRead?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_feedbackCounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminController_markFeedbackRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_listForPost: {
+        parameters: {
+            query: {
+                postId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_createRequest: {
         parameters: {
             query?: never;
             header?: never;
@@ -8614,7 +15444,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AttributeReferralDto"];
+                "application/json": components["schemas"]["CreateSharedLivingRequestDto"];
             };
         };
         responses: {
@@ -8628,18 +15458,386 @@ export interface operations {
             };
         };
     };
-    FeedbackController_submit: {
+    SharedLivingController_listMine: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SubmitFeedbackDto"];
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
+    };
+    SharedLivingController_updateRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSharedLivingRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_updatePostStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSharedLivingPostStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_openEscrow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_listMonths: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_proposeViewing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_acceptViewing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_markViewed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SharedLivingController_confirmMoveIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmMoveInDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    SharedLivingController_confirmMonth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    MeetingsController_getJoinUrl: {
+        parameters: {
+            query?: {
+                name?: string;
+                room?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ChannelSyncController_listFeeds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ChannelSyncController_createFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCalendarFeedDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    ChannelSyncController_syncFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                feedId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    ChannelSyncController_rotateToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                feedId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ChannelSyncController_removeFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                feedId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ChannelSyncController_download: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: never;
+            path: {
+                feedId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    PortfolioController_overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PortfolioController_switch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
