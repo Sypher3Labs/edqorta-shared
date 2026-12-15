@@ -6,10 +6,11 @@
  * names, types and a resolver. Web, mobile and admin read the same values, so
  * a role means the same thing on every surface.
  *
- * Color: semantic roles only. Never a raw hex in a component. Where the two
- * apps disagreed, Q Material v4 decided, and the 2026-12-13 color research
- * TUNEs are already applied: `brandMark` is the mark green (never the UI
- * primary), and `info` is blue, distinct from success.
+ * Color: semantic roles only. Never a raw hex in a component. The identity
+ * is monochrome (owner spec, 2026-12-15): black, white and neutral greys.
+ * `brandMark` is a monochrome ink mark, `primary` is black in light and white
+ * in dark, and semantic colour is reserved for real success, warning, danger
+ * and info states.
  *
  * Typography: Inter for the whole product, UI and display, per the owner's
  * 2026-12-12 guide. `TypeRole` names the scale, `typeMobile` holds the phone
@@ -452,7 +453,7 @@ export declare const typeMobile: Partial<Record<TypeRole, TypeMobileToken>>;
 export declare const spacing: Record<SpacingStep, number>;
 export declare const radius: Record<RadiusRole, number>;
 export declare const motion: MotionTokens;
-/** The mark green. Logo and splash surface only, never the UI primary. */
+/** The monochrome mark (ink in light, white in dark). Logo and splash only, never the UI primary. */
 export declare const brandMark: string;
 /** Resolve a semantic color for a scheme. Defaults to light. */
 export declare function resolveColor(role: ColorRole, scheme?: ColorScheme): string;
