@@ -4291,6 +4291,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/business/money/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Agency payout ledger as a statement: earnings, commissions and payouts
+         *     for a period, summed from the wallet ledger. Owner and manager read it;
+         *     the front desk is refused.
+         */
+        get: operations["BusinessController_getStatement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business/money/statement/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same statement rows as a CSV download. */
+        get: operations["BusinessController_exportStatement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/business/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Analytics v2: per-listing views, inquiries, saves, bookings, conversion. */
+        get: operations["BusinessController_getAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/business": {
         parameters: {
             query?: never;
@@ -4305,6 +4360,87 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["BusinessController_updateIdentity"];
+        trace?: never;
+    };
+    "/api/team/properties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The properties the caller works at, for the staff (front-desk) switcher. */
+        get: operations["TeamController_listMyProperties"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TeamController_listMembers"];
+        put?: never;
+        post: operations["TeamController_invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/team/{memberId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["TeamController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["TeamController_updateRole"];
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/handover-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TeamController_listHandoverNotes"];
+        put?: never;
+        post: operations["TeamController_addHandoverNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/properties/{propertyId}/handover-notes/{noteId}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TeamController_acknowledgeHandover"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/trust/{userId}/score": {
@@ -4415,6 +4551,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["KycController_confirmBank"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/kyc/document/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["KycController_verifyDocument"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4929,70 +5081,6 @@ export interface paths {
         get: operations["RecordsController_latestReconciliation"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/properties/{propertyId}/team": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TeamController_listMembers"];
-        put?: never;
-        post: operations["TeamController_invite"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/properties/{propertyId}/team/{memberId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["TeamController_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["TeamController_updateRole"];
-        trace?: never;
-    };
-    "/api/properties/{propertyId}/handover-notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TeamController_listHandoverNotes"];
-        put?: never;
-        post: operations["TeamController_addHandoverNote"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/properties/{propertyId}/handover-notes/{noteId}/acknowledge": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TeamController_acknowledgeHandover"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6127,6 +6215,31 @@ export interface components {
             bankAccountName?: string;
             bankAccountNumber?: string;
         };
+        PublicUserCountsDto: {
+            followers: number;
+            following: number;
+            properties: number;
+            posts: number;
+        };
+        PublicUserDto: {
+            id: string;
+            name?: string | null;
+            username?: string | null;
+            image?: string | null;
+            bio?: string | null;
+            role: string;
+            roles: string[];
+            isVerified: boolean;
+            location?: string | null;
+            agency?: string | null;
+            speciality?: string | null;
+            trustScore: number;
+            /** Format: date-time */
+            createdAt: string;
+            _count: components["schemas"]["PublicUserCountsDto"];
+            /** @description Median first-reply seconds over the recent window; null below the sample minimum. */
+            responseTimeSeconds?: number | null;
+        };
         SubmitAttestationDto: {
             /** @enum {string} */
             verdict: "KNOWS" | "DOES_NOT_KNOW";
@@ -6302,6 +6415,8 @@ export interface components {
             role: string;
             roles?: string[];
             agency?: string | null;
+            /** @description Sent by the detail route; the collection route omits it. */
+            trustScore?: number;
             createdAt?: string;
         };
         ListingVerificationSummaryDto: {
@@ -6900,9 +7015,13 @@ export interface components {
         };
         UpdateGuestProfileDto: {
             displayName?: string;
-            phone?: string;
-            /** Format: email */
-            email?: string;
+            /** @description Send null to clear the phone; an empty string is not a clear. */
+            phone?: string | null;
+            /**
+             * Format: email
+             * @description Send null to clear the email; an empty string is not a clear.
+             */
+            email?: string | null;
             /** @enum {string} */
             idType?: "PASSPORT" | "NIN" | "DRIVERS_LICENSE" | "VOTERS_CARD" | "OTHER";
             idNumber?: string;
@@ -7153,6 +7272,22 @@ export interface components {
             contactPerson?: string | null;
             registrationNumber?: string | null;
         };
+        InviteTeamMemberDto: {
+            /** @description Exactly one of userId or email identifies the person. */
+            userId?: string;
+            email?: string;
+            /** @enum {string} */
+            role: "MANAGER" | "FRONT_DESK";
+        };
+        UpdateTeamRoleDto: {
+            /** @enum {string} */
+            role: "MANAGER" | "FRONT_DESK";
+        };
+        AddHandoverNoteDto: {
+            note: string;
+            /** @description The operating day the note belongs to. Defaults to today (Lagos). */
+            businessDate?: string;
+        };
         RequestPhoneVerificationDto: {
             phone: string;
             /**
@@ -7168,6 +7303,16 @@ export interface components {
         ResolveBankAccountDto: {
             bankCode: string;
             accountNumber: string;
+        };
+        VerifyUpgradeDocumentDto: {
+            /** @enum {string} */
+            docType: "NATIONAL_ID" | "PASSPORT" | "DRIVERS_LICENSE" | "CAC_CERTIFICATE" | "BUSINESS_REGISTRATION" | "GOVERNMENT_LICENSE";
+            /** @description Claimed fields to confirm against the document image. */
+            fields: {
+                [key: string]: string;
+            };
+            /** @description URL returned by POST /upload?sensitive=true. */
+            fileUrl: string;
         };
         CreateKycAttestationDto: {
             emails: string[];
@@ -7293,22 +7438,6 @@ export interface components {
              */
             status?: "AVAILABLE" | "OCCUPIED" | "DIRTY" | "CLEANING" | "MAINTENANCE";
             reason: string;
-        };
-        InviteTeamMemberDto: {
-            /** @description Exactly one of userId or email identifies the person. */
-            userId?: string;
-            email?: string;
-            /** @enum {string} */
-            role: "MANAGER" | "FRONT_DESK";
-        };
-        UpdateTeamRoleDto: {
-            /** @enum {string} */
-            role: "MANAGER" | "FRONT_DESK";
-        };
-        AddHandoverNoteDto: {
-            note: string;
-            /** @description The operating day the note belongs to. Defaults to today (Lagos). */
-            businessDate?: string;
         };
         CreateBlockedDateDto: {
             /** @description First blocked night, YYYY-MM-DD. */
@@ -8290,11 +8419,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Public user profile with social counts. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PublicUserDto"];
+                };
             };
         };
     };
@@ -8412,11 +8544,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Public user profile with social counts. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PublicUserDto"];
+                };
             };
         };
     };
@@ -13432,6 +13567,75 @@ export interface operations {
             };
         };
     };
+    BusinessController_getStatement: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                propertyId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    BusinessController_exportStatement: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                propertyId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    BusinessController_getAnalytics: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                propertyId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     BusinessController_getIdentity: {
         parameters: {
             query?: never;
@@ -13467,6 +13671,179 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    TeamController_listMyProperties: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_listMembers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    TeamController_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteTeamMemberDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                memberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_updateRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                memberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTeamRoleDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_listHandoverNotes: {
+        parameters: {
+            query?: {
+                businessDate?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_addHandoverNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddHandoverNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TeamController_acknowledgeHandover: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                propertyId: string;
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
             };
         };
     };
@@ -13600,6 +13977,27 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    KycController_verifyDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyUpgradeDocumentDto"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -14391,162 +14789,6 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>;
-                };
-            };
-        };
-    };
-    TeamController_listMembers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                propertyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": Record<string, never>[];
-                };
-            };
-        };
-    };
-    TeamController_invite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                propertyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InviteTeamMemberDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TeamController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                propertyId: string;
-                memberId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TeamController_updateRole: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                propertyId: string;
-                memberId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTeamRoleDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TeamController_listHandoverNotes: {
-        parameters: {
-            query?: {
-                businessDate?: string;
-                limit?: number;
-                cursor?: string;
-            };
-            header?: never;
-            path: {
-                propertyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TeamController_addHandoverNote: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                propertyId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddHandoverNoteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TeamController_acknowledgeHandover: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                propertyId: string;
-                noteId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
                 headers: {
                     [name: string]: unknown;
                 };
